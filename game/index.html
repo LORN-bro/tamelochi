@@ -109,6 +109,11 @@ h2.sec{font-size:18px;color:#e2568f;padding:2px 4px}
 #bath.on{display:flex}
 #mg{position:absolute;inset:0;z-index:27;display:none;flex-direction:column;background:#fff1f7}
 #mg.on{display:flex}
+#msgBtn{position:relative;min-width:46px;border:2px solid #ffd0e2;border-radius:14px;background:#fff;font-size:18px;cursor:pointer}#msgBtn i{display:none;position:absolute;right:-3px;top:-4px;width:12px;height:12px;border-radius:50%;background:#ff3b5c;border:2px solid #fff}#msgBtn.new i{display:block}
+@media(max-width:350px){#siteBtn span{display:none}}
+#nickIn{width:100%;box-sizing:border-box;border:2px solid #ffd0e2;border-radius:14px;padding:12px;font:700 16px inherit;font-family:inherit;color:#7a3355}
+.letter{text-align:left;background:#fffaf2;border:2px dashed #ffb3cf;border-radius:16px;padding:14px;margin:8px 0;font-size:15.5px;line-height:1.5;white-space:pre-line;max-height:46vh;overflow:auto}
+@media(min-height:700px){.letter{max-height:56vh}}
 #qrow{display:flex;gap:6px;margin:4px 8px 0}#siteBtn{display:flex;align-items:center;padding:0 12px;border:2px solid #ffd0e2;border-radius:14px;background:#fff;font-weight:900;font-size:12.5px;color:#e2568f;text-decoration:none;white-space:nowrap}
 #quest{flex:1;min-width:0;display:flex;align-items:center;gap:8px;margin:0;padding:6px 12px;min-height:38px;border:2px solid #ffd0e2;border-radius:14px;background:#fff;font-family:inherit;font-weight:800;font-size:12.5px;color:#7a3355;text-align:left;cursor:pointer}
 #quest .qt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -214,7 +219,7 @@ textarea.fans{width:100%;min-height:110px;font:inherit;font-size:14px;font-weigh
   <main id="views">
     <section class="view on" id="v-home">
       <div id="roomWrap"><canvas id="room"></canvas></div>
-      <div id="qrow"><button id="quest"><span>📖</span><span class="qt"></span><b></b></button><a id="siteBtn" target="_blank" rel="noopener" aria-label="Сайт MELNEEM">🌐 Сайт</a></div>
+      <div id="qrow"><button id="quest"><span>📖</span><span class="qt"></span><b></b></button><button id="msgBtn" aria-label="Повідомлення">📬<i></i></button><a id="siteBtn" target="_blank" rel="noopener" aria-label="Сайт MELNEEM">🌐<span> Сайт</span></a></div>
       <div id="needs">
         <div class="need" data-k="hunger"><span class="ni">🍙</span><span class="nb"><i></i></span>Ситість</div>
         <div class="need" data-k="energy"><span class="ni">⚡</span><span class="nb"><i></i></span>Енергія</div>
@@ -891,6 +896,7 @@ const ACH = [
   ['happy100', '🌈', 'Найкращий настрій: щастя 100%', 20, () => S.needs.happy >= 99.5],
   ['fashion', '👗', 'Модниця: 3 нові речі', 40, () => Object.keys(S.clothes).length + Object.keys(S.pieces).length >= 3],
   ['mega3', '🥔', 'Володарка пательні: ідеальний мегадерун', 50, () => (S.stats.megaBest || 0) >= 3],
+  ['rox', '👑', 'Рідкісна гостя: зустріти Роксолану на стрімі', 50, () => (S.stats.rox || 0) >= 1],
   ['full_room', '🏠', 'Повністю облаштована кімната', 80, () => roomFull()]
 ];
 
@@ -1034,6 +1040,7 @@ function holidayGreet(){
 }
 
 const MAILS = [
+  ['Вергилий_21', 'Колобочок, салатик наготував, з мазіком 😎 Тобі теж залишив... ну, майже. Тримай на смаколики 🥗', { coins:15 }],
   ['ДідГрає', 'Бульочко, дивився вчорашній стрім до кінця. Ну майже — заснув на середині під твій бубніж 😴 Тримай на пиріжки!', { coins:15 }],
   ['ДідГрає', 'Бачив у рілсах холодець на палочці. Тобі не пропоную, краще ось печиво 🍪', { item:'cookie' }],
   ['ДідГрає', 'Я чесно не граю, але донат на мікрофон — це святе 🎙️', { coins:20 }],
@@ -1042,7 +1049,7 @@ const MAILS = [
   ['LORN_b.r.o', 'солодесеньких пухкесеньких пиріжечькуси 💗 це тобі', { coins:10 }],
   ['Eugene-Myers', 'привіт) як англійською буде «пиріжок»?) тримай)', { coins:10 }],
   ['Eugene-Myers', 'я знову був перший) це тобі) ☕', { item:'coffee' }],
-  ['Neshoooo', 'драсті! тримай печеньку 🍪', { item:'cookie' }],
+  ['Neshoooooo', 'драсті! тримай печеньку 🍪', { item:'cookie' }],
   ['burozubka', 'Мел, дякую за стріми, вони мене завжди підбадьорюють 💗', { coins:8 }],
   ['Rrrrrr', 'Rrrrrr! (це означає «ти топ») 🍿', { item:'popcorn' }]
 ];
@@ -1986,6 +1993,7 @@ const GUIDE = [
     💌 Конверт у кімнаті — лист від фаната з монетками. 📸 «Гра» → «Фото Мел» — зберегти картинку кімнати.`],
   ['🛁', 'Ванна', `«Догляд» → «Ванна». 🧽 Мочалкою натирай (з'явиться піна), 🚿 бризкай водою і змивай піну, 🤚 чухай за вушком, 🦆 запускай качечок. Повна чистота — коли натерто й змито. Мел у ванні завжди у футболці й шортах.`],
   ['🥔', 'МЕГАДЕРУН', `«Їжа» → «Приготувати МЕГАДЕРУН» (${CFG.megaPrice} 🪙). Не деруни, а один дерун на всю пательню! 1) тапай, щоб натерти картоплю; 2) тапни, щоб лити тісто, і ще раз, щоб зупинити на зеленому; 3) перевертай і знімай, коли стрілка в золотій зоні. За кожен вдалий крок — зірка ⭐. Більше зірок — ситіша й щасливіша Мел.`],
+  ['📬', 'Повідомлення', `Кнопка 📬 під кімнатою або в Профілі. Введи свій нік з чату — і відкриється лист особисто для тебе. Маленькі помилки в ніку не страшні. За перший лист +50 🪙.`],
   ['🌐', 'Сайт', `Кнопка 🌐 під кімнатою або в Профілі відкриває фан-сайт MELNEEM у новій вкладці.`],
   ['📖', 'Сюжет «Шлях Мел»', `Смужка 📖 під кімнатою показує поточний розділ. Виконай цілі, натисни на неї і заверши розділ: буде сценка й нагорода. Усього 6 розділів, нова квартира, власна студія, фестиваль і кілька фіналів. Фінал залежить від дружби з чатерами, песика й популярності каналу.`],
   ['🗺', 'Місто', `«Гра» → «Місто». Тапай будинки, і Мел піде туди: 🛒 магазин, 🚗 автошкола, ☕ кав'ярня (дружба з Дідом, Лорном і Євгеном), 🌳 парк, 🐾 притулок, 🎪 фестиваль.`],
@@ -2002,7 +2010,11 @@ const GUIDE = [
   ['🥚', 'Пасхалки (спойлери!)', `<ul style="margin:0;padding-left:1.2em;display:grid;gap:4px">
     <li>Програй в аркаді 3 рази поспіль — відкриється секретний рівень «рот-пилосос» (Bankai!).</li>
     <li>Пройди всі 5 сезонів аркади — з'явиться коробка-подарунок 🎁.</li>
-    <li>Євген завжди заходить у чат першим і пише «перший)». Neshoooo завжди каже «драсті».</li>
+    <li>Євген завжди заходить у чат першим і пише «перший)». Neshoooooo завжди каже «драсті».</li>
+    <li>👑 Роксолана — давня подруга каналу. З'являється дуже рідко, тож кожен її візит — свято: +10 глядачів і досягнення.</li>
+    <li>Лорн іноді «мутить себе на годинку», а іноді пише з другого акаунта Lorn_2039. REAL_K розмовляє мовою SQL.</li>
+    <li>Фенікс п'є нескафе й кличе Тінкі «Фіолетовий». SofaK переживає, чи не холодно Мел, а Вова зі Львова махає всім 👋.</li>
+    <li>Вергилий_21 приходить із салатиком: спитай у чату про відро олів'є 🥗. Обіймається з Дідом 24/7.</li>
     <li>Дід іноді приходить під другим ніком — Tinky_Twinky.</li>
     <li>Лорн прощається «солодесеньких пухкесеньких пиріжечькуси», а Євгену — «пакакулі броу».</li>
     <li>Історію про бабку в плацкарті чат слухає і втретє, і вчетверте — «і ще раз послухаємо».</li>
@@ -2481,6 +2493,7 @@ function questTick(){
   const t = !c ? 'Історію пройдено! Фінали: ' + S.story.ends.length + '/3' : ready ? 'Розділ пройдено — тисни!' : (c.goals.find(g => g.get() < g.need) || {}).t;
   const b = !c ? '🏆' : ready ? '🎁' : c.goals.filter(g => g.get() >= g.need).length + '/' + c.goals.length;
   const q = el.querySelector('.qt'), bb = el.querySelector('b'); if (q.textContent !== t) q.textContent = t; if (bb.textContent !== b) bb.textContent = b;
+  $('msgBtn').classList.toggle('new', !S.msgGift);
   if (ready && questSaid !== S.story.ch && !ST && !MG && !S.firstRun) { questSaid = S.story.ch; toast('📖 Розділ «' + c.n + '» виконано!'); AU.happy(); }
 }
 function scenes(lines, done){
@@ -2738,8 +2751,8 @@ function startKing(){
 
 const cardSeason = () => { const d = new Date(), m = d.getMonth(), q = d.getDate(); return m === 11 && q >= 31 ? d.getFullYear() + 1 : m === 0 && q <= 14 ? d.getFullYear() : 0; };
 const cardYear = () => { const d = new Date(); return d.getMonth() >= 10 ? d.getFullYear() + 1 : d.getFullYear(); };
-function cardDue(){ const y = cardSeason(); return !!y && S.cardYear !== y && S.phase === 'live' && !S.firstRun; }
-const CARD_TEXT = ['Хай стріми будуть теплими,', 'чат добрим, тролі забаненими,', 'а пиріжки ніколи не закінчуються.', 'Дякуємо за твій сміх, щічки', 'й кожен теплий вечір!'];
+function cardDue(){ const y = cardSeason(); return S.phase === 'live' && !S.firstRun && !!y && S.cardYear !== y; }
+const CARD_ALL = ['Хай рік буде теплим і мирним,', 'друзі — поруч, тролі — у бані,', 'а пиріжки ніколи не закінчуються.', 'Дякую, що граєш', 'і дбаєш про мене!'];
 function showCard(){
   if (MG || ST || BATH) return; const due = cardDue();
   $('toast').classList.remove('on'); mgOpen({ title:'🎄 Новорічна листівка', time:0, hint:'', quiet:true,
@@ -2751,16 +2764,75 @@ function showCard(){
       c.fillStyle = '#fff8dc'; for (let i = 0; i < 30; i++) { c.globalAlpha = 0.4 + 0.5 * Math.sin(t * 2 + i); c.beginPath(); c.arc((i * 73 % 100) / 100 * MW, (i * 41 % 60) / 100 * MH, 1.4, 0, TAU); c.fill(); } c.globalAlpha = 1;
       c.fillStyle = '#f4f8ff'; c.beginPath(); c.moveTo(0, MH * 0.84); c.quadraticCurveTo(MW * 0.3, MH * 0.78, MW * 0.6, MH * 0.83); c.quadraticCurveTo(MW * 0.85, MH * 0.86, MW, MH * 0.81); c.lineTo(MW, MH); c.lineTo(0, MH); c.fill();
       const k = clamp(Math.min(MW / 390, MH / 620), 0.4, 1.4), o = easeOutBack(this.open);
-      if (!this.op) { const y = MH * 0.45 + Math.sin(t * 2) * 6, w = 200 * k, h = 130 * k; c.fillStyle = '#ffd0e2'; rrect(c, MW / 2 - w / 2, y - h / 2, w, h, 10); c.fill(); c.fillStyle = '#ffb3cf'; c.beginPath(); c.moveTo(MW / 2 - w / 2, y - h / 2 + 4); c.lineTo(MW / 2, y + 12 * k); c.lineTo(MW / 2 + w / 2, y - h / 2 + 4); c.closePath(); c.fill(); c.font = `${40 * k}px ${FONT}`; c.fillText('💌', MW / 2, y + 6 * k); c.fillStyle = '#fff'; c.font = `900 ${20 * k}px ${FONT}`; c.fillText('Для ' + S.name + ' 💗', MW / 2, y - h * 0.85); c.globalAlpha = 0.6 + 0.4 * Math.sin(t * 5); c.font = `800 ${15 * k + 1}px ${FONT}`; c.fillText('👆 Тапни, щоб відкрити', MW / 2, y + h * 0.85); c.globalAlpha = 1; }
+      if (!this.op) { const y = MH * 0.45 + Math.sin(t * 2) * 6, w = 200 * k, h = 130 * k; c.fillStyle = '#ffd0e2'; rrect(c, MW / 2 - w / 2, y - h / 2, w, h, 10); c.fill(); c.fillStyle = '#ffb3cf'; c.beginPath(); c.moveTo(MW / 2 - w / 2, y - h / 2 + 4); c.lineTo(MW / 2, y + 12 * k); c.lineTo(MW / 2 + w / 2, y - h / 2 + 4); c.closePath(); c.fill(); c.font = `${40 * k}px ${FONT}`; c.fillText('💌', MW / 2, y + 6 * k); c.fillStyle = '#fff'; c.font = `900 ${20 * k}px ${FONT}`; c.fillText('Для тебе 💗', MW / 2, y - h * 0.85); c.globalAlpha = 0.6 + 0.4 * Math.sin(t * 5); c.font = `800 ${15 * k + 1}px ${FONT}`; c.fillText('👆 Тапни, щоб відкрити', MW / 2, y + h * 0.85); c.globalAlpha = 1; }
       else {
         const land = MW > MH * 1.15, tx = MW * (land ? 0.12 : 0.17), ty = MH * 0.9, th = 190 * k; for (let i = 0; i < 3; i++) { c.fillStyle = ['#2f8f5a', '#38a368', '#45b878'][i]; c.beginPath(); c.moveTo(tx, ty - th * (0.62 + i * 0.2)); c.lineTo(tx - (62 - i * 14) * k, ty - th * (0.12 + i * 0.22)); c.lineTo(tx + (62 - i * 14) * k, ty - th * (0.12 + i * 0.22)); c.closePath(); c.fill(); } c.fillStyle = '#8a5a3a'; c.fillRect(tx - 7 * k, ty - th * 0.12, 14 * k, th * 0.12);
         for (let i = 0; i < 9; i++) { c.fillStyle = ['#ff5d8f', '#ffd54d', '#7fd3f7'][i % 3]; c.globalAlpha = 0.6 + 0.4 * Math.sin(t * 4 + i * 2); c.beginPath(); c.arc(tx + Math.sin(i * 2.4) * (44 - i * 3.4) * k, ty - th * (0.18 + i * 0.075), 4.5 * k, 0, TAU); c.fill(); } c.globalAlpha = 1; c.font = `${26 * k}px ${FONT}`; c.fillText('⭐', tx, ty - th * 1.05);
         drawMel(c, this.g, MW * (land ? 0.86 : 0.52), MH * 0.95, (land ? 0.8 : 0.98) * k); drawDog(c, MW * (land ? 0.7 : 0.84), MH * 0.95, 0.95 * k, { dir:-1, t, run:false, jump:Math.abs(Math.sin(t * 3)) * 0.5 });
         const pw = Math.min(MW * (land ? 0.52 : 0.92), 420), ph = (land ? 0.92 : 0.54) * MH, py = MH * (land ? 0.04 : 0.03), px = MW / 2 - pw / 2 - (land ? MW * 0.02 : 0); c.save(); c.translate(px + pw / 2, py + ph / 2); c.scale(o, o); c.fillStyle = '#fffaf2'; rrect(c, -pw / 2, -ph / 2, pw, ph, 18); c.fill(); c.strokeStyle = '#ff9ec4'; c.lineWidth = 4; c.stroke();
-        const L = [['З Новим ' + cardYear() + ' роком,', 1.45, '#e2568f'], [S.name + '! 🎄', 1.45, '#e2568f'], ...CARD_TEXT.map(x => [x, 1, '#5a3346']), ['Солодесеньких пухкесеньких', 1, '#e2568f'], ['пиріжечькуси!', 1, '#e2568f'], ['— твій чат 💗', 1, '#7a3355'], ...(due ? [['🎁 Подарунок: +100 🪙', 0.9, '#b8860b']] : [])], fs = Math.min(pw / 19, ph / 17.5); let y = -ph / 2 + fs * 1.7; for (const [s0, z, col] of L) { c.font = `${z > 1 ? 900 : 700} ${fs * z}px ${FONT}`; c.fillStyle = col; c.fillText(s0, 0, y, pw - 26); y += fs * (z > 1 ? 1.65 : 1.45); } c.restore();
+        const L = [['З Новим ' + cardYear() + ' роком,', 1.45, '#e2568f'], ['друже! 🎄', 1.45, '#e2568f'], ...CARD_ALL.map(x => [x, 1, '#5a3346']), ['Солодесеньких пухкесеньких', 1, '#e2568f'], ['пиріжечькуси!', 1, '#e2568f'], ['— Мел з гри ТАМЕЛОЧІ 💗', 1, '#7a3355'], ...(due ? [['🎁 Подарунок: +100 🪙', 0.9, '#b8860b']] : []), ['📬 А особистий лист — у «Повідомленнях»', 0.85, '#7a3355']], fs = Math.min(pw / 19, ph / 19); let y = -ph / 2 + fs * 1.7; for (const [s0, z, col] of L) { c.font = `${z > 1 ? 900 : 700} ${fs * z}px ${FONT}`; c.fillStyle = col; c.fillText(s0, 0, y, pw - 26); y += fs * (z > 1 ? 1.65 : 1.45); } c.restore();
       }
       c.fillStyle = 'rgba(255,255,255,.9)'; for (const f of this.snow) { c.beginPath(); c.arc((f[0] + Math.sin(t + f[1] * 8) * 0.015) * MW, f[1] * MH, f[3], 0, TAU); c.fill(); }
-    }, done(){ refresh(); if (!S.sleeping) say('З Новим роком! 🎄💗', 3.5); } });
+    }, done(){ refresh(); if (!S.sleeping) say(S.msgGift ? 'З Новим роком! 🎄💗' : 'Глянь у 📬 — там лист для тебе!', 4); } });
+}
+
+const LETTERS = [
+  ["Melneem", "мел мэл мєл mel мелнім мелнеем бубачка бульочка еклєрівна", "Бульочко Еклєрівно, цей лист найбільший, бо він для тебе. 🍑\n\nОдинадцять років ти вмикаєш камеру — і людям стає тепліше. Комусь після роботи, комусь у холодній квартирі, комусь просто так. Чат сперечається про мазік, краде твої фрази, засинає під твій бубніж і назавтра приходить знову. Це не через ігри. Це через тебе.\n\nМи знаємо, що та бабка в плацкарті мала хват, як у еспандера на 60 кілограмів. Слухали вже рази чотири. І ще раз послухаємо. А може, й не раз.\n\nТут, у грі, є все твоє: коза, Песа, який хропе, Мавпунчик, червоний «мішок» і лимонне печиво. Є навіть справжній песик, він чекає на тебе в притулку.\n\nСтелсь скільки хочеш, раш скільки хочеш. Пий воду, бережи горло, не мерзни. І пам'ятай: ти не «просто стрімиш». Ти тримаєш вогник, на який усі сходяться.\n\nЗ Новим роком, наше ходяче свято. Солодесеньких пухкесеньких пиріжечькуси! 💗"],
+  ["ДідГрає", "дід дед дідусь дідграє didgraje did", "Діду, привітики! Давай абніматься. 👴\n\nТи кажеш, що засинаєш під Мелин бубніж, але чомусь саме ти перший помічаєш кожну дрібницю: і пісок, який тиждень не розгребли, і чи є в салаті мазік, і що після зустрічі з Мел у всіх росте IQ.\n\nТи навчив нас не плутати жадібність і жлобство) А «і ще раз послухаємо, а може і не раз» — це вже девіз каналу.\n\nХай план буде надійний, а сон під стрім — солодкий."],
+  ["Tinky_Twinky", "тінкі твінкі тинки твинки тінківінкі фіолетовий", "Фіолетовий, ми знаємо, хто ти! 💜 Але нікому не скажемо.\n\nЦе ж ти помітив, що Дедпул більше не скрипить шкіряним диваном, вимагав бригаду й поставив грі діагноз: «багована». А Фенікса взагалі спіймав, коли той притопав і сидів мовчки.\n\n«Хто я такий, щоб вказувати, що робити» — кажеш ти. Та ти свій! Не відвалюй надовго.\n\nP. S. То маккохве чи нескафе?"],
+  ["LORN_b.r.o", "лорн lorn lornbro лорнбро лорнічок адепт", "Лорне, солодесеньких пухкесеньких пиріжечькуси! 🥺\n\n«Бусінка», «булачка», «бубачка», «пакакулі броу» — пів чату вже говорить твоєю мовою й не помічає. Ти перший, хто спитає: «бубачка, ти головне не нервуй».\n\nТи казав, що часу майже німа, бо дещо гатуєш. Щось нам підказує, що воно вдалося. ☕\n\nТож не наказуй сібя холодним чаєм і відосами по матану. І за запізнення не вибачайся: йоу йоу йоу, ти вєрнулся — і це головне. Ти вапшє то наш найтепліший. 💗"],
+  ["Lorn_2039", "лорн2039", "Лорне, ми тебе й тут упізнали! 😂\n\nЗнову щось наклацав і чат не пускає? Не біда. Без Лорна стрім не рахується, тож ми приймаємо твої «бу» і з цього акаунта.\n\nГоловний лист чекає на твій головний нік 😉"],
+  ["Eugene-Myers", "євген евген eugene євгенчік женя майерс eugenemyers", "Євгене, ти перший) Навіть тут. 😎\n\nТи єдиний, хто на око визначив силу хвату бабки з плацкарту — «еспандер на кіл 60 мінімум», і єдиний, хто питає, як англійською «бджолині двері». Коза завдяки тобі стала тотемною твариною, а Мел — людиною з вічним конфліктом із бабками.\n\n86-та гонка з п'ятого разу, 104-та в дорозі: з тобою ніхто не здається.\n\nМод на сталкер, де головний герой Мел, поки не зробили. Зате є ця гра) А відос буде. Скоро ©"],
+  ["roxolana1527", "роксолана roxolana роксолано roksolana", "Роксолано, цей лист писали з особливою повагою. 👑\n\nТи поруч із Мел дуже давно, ще відколи багатьох із нас тут не було. З'являєшся рідко, пишеш мало, але від одного твого «всім пока» з сердечком на стрімі стає світліше.\n\nІгри змінювалися, люди приходили й ішли, а ти лишилася. Це не вимірюється ні підписниками, ні донатами.\n\nДякуємо за всі ці роки. Твоє місце тут завжди твоє. ❤️"],
+  ["Neshoooooo", "neshoo neshooo neshoooo nesho нешо неш нешик", "драсті!))))\n\nНеш, поки всі жаліли Мел через бабку, ти спокійно порахував, що бокове верхнє дешевше, «а ти бери міняйся на дорожче тай таке». Економіст!\n\nРобокоп, якого й після смерті змусили працювати на старій роботі. Костел, хостел, «к». «щаплатиш і підеш())». Ти пишеш три слова, а чат лежить.\n\nВідео про переправу через річку паятаємо. Чай не допивай. бай 👋"],
+  ["Вергилий_21", "вергілій вергилий vergil virgil вергилій вергілій21", "Вергілію, різдвяний пряничок! 🥗\n\nУ тебе всі — Дідусик, Лорнічок, Євгенчік, Твінчік, Цукерочка й Колобочок. Ти єдиний, хто готовий обійматися 24/7, і ми віримо, що це не жарт.\n\nА ще ти питаєш Мел, чи вона не голодна. Це дуже по-рідному.\n\nХай оселедчик під шубкою вдасться, відро олів'є не закінчиться, а шлунок витримає. Традиції не порушуємо! Тримай п'ятюню 👏"],
+  ["PhoenixBird-y6s", "фенікс феникс phoenix phoenixbird залізо ферум", "Феніксе, добрий вечір! ☕\n\nУсі дивилися гру, а ти притопав, сів тихенько й вивчав кімнату. Тому кімнату в цій грі зробили так, щоб її можна було роздивлятися й тапати скільки завгодно. Вважай, трохи й для тебе.\n\nФіолетовий каже, що ти підглядаєш. А ти просто каву робив)\n\nХай нескафе не холоне. Малята, 👋!"],
+  ["SofaK-t7w2w", "sofak софа софак соф", "Привіт! 💗\n\nКоли в Мел було холодно, ти не просто спитала про опалення. Ти розповіла братові, і він одразу зібрався її забирати, бо «як така красуня буде мерзнути». Це, мабуть, наймиліша історія зими.\n\nБрату — окремий привіт і повага!\n\nХай у вас обох буде тепло: і в батареях, і на душі."],
+  ["JohnS.T.A.L.K.E.R", "джон john сталкер stalker johnstalker", "Доброго вечора! Як справи? Як здоров'я? 🌙\n\nУсі заходять і питають про гру, а ти — про здоров'я. Помітили й цінуємо.\n\nТи побажав усьому чату приємної гри, тихої ночі та мирного неба. Кращих слів ми не придумали, тож просто повертаємо їх тобі.\n\nВдалих ходок, сталкере, і завжди вертайся до багаття."],
+  ["VovaZiLvova_UA", "вова вовазільвова vova vovazilvova", "👋👋😎👋👋\n\nВово, це ми вивчили твою мову. Переклад: «Привіт, ми раді, що ти зі Львова і з нами».\n\nА на твоє «хто там понаєхавший???» відповідаємо чесно: усі. І всі лишилися)\n\nДякуємо, що підтримуєш канал. Кава зі Львова за тобою! ☕"],
+  ["TheWarrior9921", "warrior варіор воїн thewarrior", "дратуті ) 🛡\n\nУ чаті лише ти ведеш облік: «сьогодні на скільки було запізнення?» Офіційна відповідь: майже вчасно. Неофіційна: ти й сам знаєш)\n\nДякуємо, що приглядаєш за чатом і підтримуєш канал.\n\nІ так, вона справді гарна сьогодні. І здається це не тільки тобі. ❤️"],
+  ["marsiv8759", "марсів марсив marsiv", "Привіт, Марсів! 🚗\n\nБабка тягнула Мел за одяг, а ти першим видихнув: «Добре що не за шию». А потім турбувався, щоб та не зайняла її місце. Оце друг!\n\nТи знаєш, як це — здавати взимку, чекати місяць на спробу й не здатися. Якщо в грі складеш на права, згадай: десь там є і твоя порада.\n\nСекретики від тебе маємо? Лише один: без тебе вітатися нецікаво."],
+  ["burozubka", "бурозубка бурозубко", "Бурозубко, привіт! 🐾\n\nТи єдиний, хто придумав для Лорна людське покарання: смачнючий бутер із чаєм. 👌👍 І єдиний, хто знає правду про ярмарку: натуральні там бацили)\n\nА ще нам запам'яталося, як ти тепер дбаєш про своїх батьків. Це дорожче за будь-який донат.\n\nХай усе в тебе буде добротне. І бутер — теж."],
+  ["ty0l0ta91", "tyolota tyolota91 ty0l0ta тьолота", "Привіт! ✨\n\n«о, тут історія 3 раз буде» — це ж ти! Поки всі слухали про бабку, хтось мусив вести лік. У цій грі історії теж рахуються, саме так, як у тебе.\n\nІ дякуємо за спокій: ші лише допомагає, а знання в людини ніхто не забере. Погоджуємось.\n\nХай світло вмикають тоді, коли обіцяли, а онлайн буде справжній."],
+  ["freeeng01", "freeeng freeng фріенг", "Привіт! 🌙\n\n«ви двоє тільки лишилися в чаті?» — це ж твоє. Було пізно, тихо, і саме тоді стало зрозуміло, що чат ще не спить.\n\nТакі, як ти, помічають, коли людей мало. І від цього їх стає на одного більше.\n\nДобраніч всім? Добре. Але спершу — з Новим роком!"],
+  ["bodkin_ua", "bodkin бодкін бодкин", "Всім привіт, а тобі окремо! 💪\n\n«Я лінь забираю» — і справді, після твого повідомлення хочеться щось робити. Скільки ж її там у тебе назбиралося?\n\nА ще нам близькі твої слова, що кожен має право на особистий простір і свої принципи. Маєш. І місце в цьому чаті теж маєш.\n\nСьогодні трошки ліні лиши собі. Свято ж."],
+  ["Stoyn-heng111", "stoynheng стоунхендж стоунхенж stoyn stonehenge", "Вітаннячка! 🗿\n\n«Хватить жити як попало, будем жити як прийдеться» — у цьому більше мудрості, ніж у половині мотиваційних книжок.\n\nТи бажаєш приємного стріму «незважаючи на усе погане сьогодні», і від цього погане трохи відступає.\n\nА щодо Метро: може, колись Мел таки спуститься. Займемо тобі місце у вагоні."],
+  ["Димаподписчик", "димаподпищик", "Дімо, привіт! 💖\n\nЧесно: у тебе найнадійніший лайк на каналі. Спершу сердечко для Мел, потім 👍 — і стрім офіційно почався.\n\nУ грі ти робиш те саме. Без цього було б не по-справжньому.\n\nТримай усі назад, з відсотками: 👍👍👍👍👍"],
+  ["ДімаОльховський", "дімаольховский димаольховский ольховський", "І тебе з Прийдешнім, Дімо) ⛄❄️🎄\n\nТи прийшов під самий кінець стріму, коли всі вже казали «пока», і лишив сніговика, сніжинку та ялинку. Вийшло, що останнім словом вечора стало свято.\n\nУ грі ти теж вітаєш Мел саме так.\n\nХай Прийдешній прийде добрим."],
+  ["bonakvaa", "bonakva бонаква", "Привіт, сніжинко, від сніжинки! ❄️\n\nСеред «бульочок», «булачок» і «бубачок» ти єдиний нік, від якого прилетіло «Сніжинка Мел». Нове прізвисько, і яке гарне!\n\nМи забрали його в гру, тож узимку ти вітаєшся там саме так.\n\nЗаходь ще. Цікаво, як ти назвеш її навесні 🌷"],
+  ["РусяРуся-я5ш", "руся русяруся rusya", "вітаю гарнюня!! 🌸\n\nОдне твоє вітання — і в чаті одразу стало сонячно. Неш, звісно, насторожився: «після такого комплімента чекаю, коли почнуть шось просити». Гроші. Шось зробити…\n\nА ти нічого не просиш. Просто бажаєш вдалого стриму. Отак просто теж буває, Неше!\n\nВдалого тобі року!!"],
+  ["R8S6N", "r8s r8", "Привіт! 🎮\n\n«ти sql-щиця?)» — у чаті було багато питань до Мел, але таке вперше.\n\nА ще ми разом із тобою сумуємо, що другої частини ремейку, мабуть, не буде =( Зате цю гру вже можна пройти до кінця, і фіналів аж три.\n\nДякуємо, що ти з нами. Це топ."],
+  ["AToR_37", "ator атор", "мм ефектно виглядаєте =)\n\nОсь так, одним рядком, поки чат сперечався про торт з ярмарки й бацили, ти бачиш головне.\n\nУ грі, коли на стрім заходить AToR_37, Мел завжди чує саме це. І щоразу їй приємно.\n\nЕфектного року!"],
+  ["REAL_K____REAL_K", "realk real реалк realkrealk", "SELECT щастя, здоров'я, пиріжки\nFROM новий_рік\nWHERE нік = 'REAL_K____REAL_K';\n\nЗнайдено рядків: ∞ 💻\n\nТвій «select smile from mel where smile like 'lol%'» — найромантичніший запит, який бачив цей чат. Він виконався успішно: усмішка була.\n\nХай рік пройде без помилок і без DROP TABLE."],
+  ["Kitbandit1", "kitbandit кітбандит китбандит", "Привіт, бандите! 🐱\n\nЗ аватарки на чат дивиться кіт, який точно знає, хто з'їв торт з ярмарки. І мовчить.\n\nПишеш ти нечасто, але слушно. Коти взагалі багато не говорять, вони наглядають.\n\nБажаємо теплого підвіконня, повної миски й спокійних ночей."],
+  ["kokos-s7t", "кокос kokos", "👋\n\nКокосе, в чаті, де Лорн пише абзацами, ти впораєшся однією долонькою. І всім усе зрозуміло: свої прийшли.\n\nДякуємо, що підтримуєш канал. Це більше, ніж слова.\n\nТримай долоньку назад, і хай рік буде солодкий, як баунті. 🥥👋"],
+  ["yojukvtymani13", "yojuk yojukvtymani йожик їжачок ёжик їжаквтумані їжачоквтумані", "Привіт ❤️ Їжачку, ти знайшов дорогу!\n\nТого вечора Вергілій із Дідом обговорювали салати, туман із мазіка стояв стіною, і тут з'являєшся ти: одне слово й сердечко. Якраз його й бракувало.\n\nНавіть якщо навколо туман, на стрімі завжди горить світло.\n\nПриходь на чай із малиновим варенням. 🦔"],
+  ["Rrrrrr", "rrr rrrr rrrrr", "Р-р-р-р-р-р! 🐯\n\nРівно шість «р», ми рахували. Мабуть, найгучніший нік у чаті: його чути, навіть коли ти мовчиш.\n\nУ грі ти шлеш Мел листа одним словом: «Rrrrrr!», тобто «ти топ», і кладеш туди попкорн.\n\nХай цього року гарчати доведеться лише на тролів."],
+  ["сергій_глядач", "сергій сергей", "Сергію, вітаємо! 🌹\n\nПоки одні жартують, а інші сперечаються, ти просто кажеш Мел, що вона гарна. Без приводу і без жарту. Таке хочеться чути кожному.\n\nУ грі ти робиш те саме, і в Мел щоразу рожевіють щічки.\n\nХай і тобі частіше кажуть добре. Почнемо ми: гарного ти серця людина."]
+];
+const LETTER_ALL = 'Привіт! 💗\n\nТвого ніка в моєму списку ще немає, але лист для тебе є.\n\nДякую, що зазираєш сюди. Хтось пише багато, хтось мовчки слухає, а затишок роблять усі разом. Заходь на стрім, кажи «драсті» — і ти вже свій.\n\nХай рік буде теплим, а пиріжки не закінчуються!';
+const nNorm = t => String(t).toLowerCase().normalize('NFC').replace(/[^a-zа-яіїєґё0-9]/gi, '').replace(/(.)\1+/g, '$1');
+function lev(a, b){ let p = Array.from({ length:b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[b.length]; }
+function findLetter(t){
+  const q = nNorm(t); if (!q) return null; let best = null, bd = 9;
+  for (const l of LETTERS) if (nNorm(l[0]) === q) return l;
+  for (const l of LETTERS) if (l[1].split(' ').some(a => nNorm(a) === q)) return l;
+  if (/^серг[іе]/.test(q)) return LETTERS[LETTERS.length - 1];
+  for (const l of LETTERS) for (const a of [l[0], ...l[1].split(' ')]) { const k = nNorm(a), lim = k.length >= 8 ? 2 : k.length >= 5 ? 1 : 0; if (!lim || q.length < 5) continue; const d = lev(q, k); if (d <= lim && d < bd) { bd = d; best = l; } }
+  return best;
+}
+function msgSheet(){
+  sheet(`<h3>📬 Повідомлення</h3><div class="note" style="text-align:center">Тут лежать листи для всіх, хто пише в чаті Мел.<br><b>Введи свій нік</b> — і відкриється твій.</div>
+    <input id="nickIn" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="наприклад: LORN_b.r.o" value="${escapeHtml(S.myNick || '')}" style="margin:10px 0 8px">
+    <button class="btn" id="nickOk" style="width:100%">💌 Відкрити лист</button>`);
+  const go = () => { const v = $('nickIn').value.trim(); if (!nNorm(v)) { toast('Впиши свій нік 🙂'); return; } $('nickIn').blur(); S.myNick = v.slice(0, 40); closeSheet(); showLetter(v); };
+  $('nickOk').onclick = go; $('nickIn').onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') go(); };
+}
+function showLetter(v){
+  const l = findLetter(v), first = !S.msgGift; if (first) { S.msgGift = 1; S.coins += 50; } save(); refresh(); AU.level(); if (!S.sleeping) girl.happyT = 2;
+  modal(`<h3>💌 ${escapeHtml(l ? l[0] : v.slice(0, 40))}</h3><div class="letter">${escapeHtml(l ? l[2] : LETTER_ALL)}\n\n<b>— ТАМЕЛОЧІ 💗</b></div><div class="note" id="lMore" style="text-align:center;display:none">👇 гортай лист далі</div>${first ? '<div class="note" style="text-align:center">🎁 Подарунок до листа: +50 🪙</div>' : ''}<div class="mbtns"><button class="btn g" id="lAgain">Інший нік</button><button class="btn" id="mOk">Дякую 💗</button></div>`);
+  { const e = $('modal').querySelector('.letter'), m = $('lMore'), f = () => { m.style.display = e.scrollHeight > e.clientHeight + 4 ? '' : 'none'; m.style.visibility = e.scrollTop + e.clientHeight < e.scrollHeight - 12 ? '' : 'hidden'; }; e.onscroll = f; f(); }
+  $('mOk').onclick = closeModal; $('lAgain').onclick = () => { closeModal(); msgSheet(); };
 }
 
 function saveCode(){ save(); const u = new TextEncoder().encode(JSON.stringify(S)); let b = ''; for (const x of u) b += String.fromCharCode(x); return 'TML1.' + btoa(b); }
@@ -3374,10 +3446,23 @@ const CAST = {
 const MEL_NICK = 'Melneem', MEL_ALT = 'Iseeyoylolipop';
 const ALT_TEASE = ['хто взагалі цей Дід? 🙄','а я тут випадково 👀','знову Еклєрівна щось мутить 😏','нуу таке...','я просто спостерігаю 👀'];
 const LOLI_TEASE = ['Діду, ти знову тут? 🙄','Лорн, а альбом коли вже? 😏','Євгене, які ще бджолині двері 🙄','стрімерка сьогодні топ, чесно-чесно 🍭','ви всі тут якісь підозрілі 👀'];
-const GUESTS = ['Neshoooo','Rrrrrr','burozubka','marsiv8759','freeeng01','bodkin_ua','ty0l0ta91','Stoyn-heng111','Димаподписчик','сергій_глядач'];
-const GUEST_P = { marsiv8759:0.8, Neshoooo:0.6 };
+const VERG = 'Вергилий_21', ROX = 'roxolana1527', PHX = 'PhoenixBird-y6s', SOFA = 'SofaK-t7w2w', NESH = 'Neshoooooo', RUSIA = 'РусяРуся-я5ш', REALK = 'REAL_K____REAL_K', WAR = 'TheWarrior9921';
+const xmasNow = () => { const d = new Date(), m = d.getMonth(), q = d.getDate(); return (m === 11 && q >= 15) || (m === 0 && q <= 14); };
+const GUESTS = ['Neshoooooo','Вергилий_21','yojukvtymani13','PhoenixBird-y6s','SofaK-t7w2w','JohnS.T.A.L.K.E.R','VovaZiLvova_UA','bonakvaa','ДімаОльховський','РусяРуся-я5ш','R8S6N','AToR_37','REAL_K____REAL_K','Kitbandit1','TheWarrior9921','kokos-s7t','Rrrrrr','burozubka','marsiv8759','freeeng01','bodkin_ua','ty0l0ta91','Stoyn-heng111','Димаподписчик','сергій_глядач'];
+const GUEST_P = { 'Вергилий_21':0.75, burozubka:0.6, TheWarrior9921:0.5, marsiv8759:0.8, Neshoooooo:0.6 };
 const GUEST_SAY = {
-  Neshoooo:['Мел паятаєш відео про переправу через річку?','))))','спи вже)))'],
+  'PhoenixBird-y6s':['декілька хвилин тому притопав, і вивчаю твою кімнату)','каву робив)'],
+  'SofaK-t7w2w':['на кварті не холодно? опалення є?'],
+  'JohnS.T.A.L.K.E.R':['бажаю приємної гри, тихої ночі та мирного неба всім',"як справи? як здоров'я?"],
+  'VovaZiLvova_UA':['👋👋😎👋👋','хто там понаєхавший???'],
+  TheWarrior9921:['вона так гарна сьогодні ❤️ чи це тільки мені здається ?)','найшвидші пальчики'],
+  burozubka:['Бульочка 😂😂😂','Лорн 😂😂😂'],
+  ty0l0ta91:['так в тебе ж не забирають знання','так вони накручують онлайн просто щоб був онлайн'],
+  R8S6N:['це топ'], AToR_37:['мм ефектно виглядаєте =)'], 'kokos-s7t':['👋'],
+  'РусяРуся-я5ш':['вдалого стриму!!'],
+  'Вергилий_21':['Колобочок, а ти сама в цю гру захотіла грати чи хтось порекомендував??','Цукерочко, ти наготувала вже??','Колобочок, головне приготуй, щоб голодна мені не була 🤗','традиції не порушую))'],
+  yojukvtymani13:['привіт ❤️'],
+  Neshoooooo:['Мел паятаєш відео про переправу через річку?','))))','спи вже)))'],
   marsiv8759:['Секретики від нас маєш?','Я теж зимою здавав','Привіт'],
   'Stoyn-heng111':['{mel}. Хватить жити як попало, будем жити як прийдеться'],
   'сергій_глядач':['{mel} милая красиво выглядишь'],
@@ -3439,7 +3524,7 @@ function beginStream(k, catK){
   streamOn = true; SMUS.play();
   $('sPf').textContent = pf.name + ' · ' + cat.em; $('sPf').style.color = pf.color; $('sEnd').disabled = false; $('sEnd').textContent = '👋 Попрощатися'; $('sDry').style.display = 'none'; updGoal(); updTop(); $('chat').innerHTML = ''; $('sWarn').style.display = 'none';
   $('stream').classList.add('on'); sizeStream();
-  ST.guests = GUESTS.filter(g => Math.random() < (GUEST_P[g] || 0.35)); ST.guestsIn = []; ST.queue = []; ST.teases = 0; ST.scenes = 0; ST.sceneT = rand(25, 45); ST.calmed = false; ST.storyN = 0; ST.lowSaid = false;
+  ST.guests = GUESTS.filter(g => Math.random() < (GUEST_P[g] || 0.3)).sort(() => Math.random() - 0.5).slice(0, 9); S.roxWait = (S.roxWait || 0) + 1; if (S.roxWait >= 3 && (Math.random() < 0.1 || S.roxWait >= 12)) { S.roxWait = 0; ST.guests.push(ROX); } ST.guestsIn = []; ST.queue = []; ST.teases = 0; ST.scenes = 0; ST.sceneT = rand(25, 45); ST.calmed = false; ST.storyN = 0; ST.lowSaid = false;
   addChat('system', `Стрім на ${pf.name} почався! Тапай ${pf.what}. Тролів 😈 бань тапом 🔨, а на підколки 😏 Мел може відповісти`);
   ST.chatT = 5;
   ST.queue.push({ at:0.4, type:'join', text:` ${CAST.evg.em} ${CAST.evg.nick} зайшов у чат`, nick:'' });
@@ -3488,7 +3573,28 @@ function beginStream(k, catK){
   }
   ST.guests.forEach(g => { const at = rand(15, 90); ST.queue.push({ at, type:'join', text:` ${g} зайшов у чат`, nick:'', add:g });
     const G = (d, t) => ST.queue.push({ at:at + d, type:'normal', text:' ' + melN(t), nick:g });
-    if (g === 'Neshoooo') { G(rand(1, 2.5), 'драсті'); ST.queue.push({ at:at + 4, type:'normal', text:' neshooo драсті даруютепло', nick:'LORN_b.r.o' }); }
+    if (g === VERG) {
+      const V = (d, t, n) => ST.queue.push({ at:at + d, type:'normal', text:' ' + t, nick:n || VERG }), D = CAST.did.nick;
+      V(1, xmasNow() ? "вітання Сніжиночка ❄️🌲 гарного різдв'яного настрою 🐾🌹" : pick(['вітання Колобочок 🤗', 'вітання Цукерочко 🌹'])); V(2.4, 'Вергілій привітулі пиріжечьок', 'LORN_b.r.o'); V(3.6, 'Лорнічок привіт друже 🤗');
+      V(5, 'Вергілій привітики, давай абніматься', D); V(6.4, 'Дідусику, Євгенчіку, вітання друзі і вам 👋'); V(7.8, xmasNow() ? 'Привіт, Вергілію, різдвяний пряничок))' : 'Привіт, Вергілію, пряничок))', CAST.evg.nick); V(9, 'пряничок ахах', D);
+    }
+    else if (g === ROX) {
+      const V = (d, t, n, ty) => ST.queue.push({ at:at + d, type:ty || 'normal', text:' ' + t, nick:n });
+      V(1, 'Всім привіт 👋❤️', ROX); ST.queue.push({ at:at + 2.2, type:'mel', text:' Роксолано!!! 💗 Стільки років разом, як я рада тебе бачити!', nick:MEL_NICK, rox:1 });
+      V(3.8, 'ого, сама Роксолана 👑', CAST.evg.nick); V(5.2, 'Роксолано, вітання! Давно не бачились', CAST.did.nick); V(6.6, 'роксолана привітулі 🥺', 'LORN_b.r.o');
+    }
+    else if (g === PHX) { G(1, S.name + ') Малята 👋'); ST.queue.push({ at:at + 2.6, type:'normal', text:' Фенікс добрий вечір 👋', nick:'LORN_b.r.o' }); }
+    else if (g === SOFA || g === 'Kitbandit1') G(1.2, 'привіт');
+    else if (g === RUSIA) { G(1, 'вітаю гарнюня!! вдалого стриму'); if (ST.guests.includes(NESH)) ST.queue.push({ at:at + 3.4, type:'normal', text:' після такого комплімента одразу чекаю коли почнуть шось просити. гроші. шось зробити......', nick:NESH }); }
+    else if (g === WAR) { G(1, 'дратуті )'); ST.queue.push({ at:at + 2.4, type:'normal', text:' warrior привітики 👋👋', nick:'LORN_b.r.o' }); G(5, 'сьогодні на скільки було запізнення?'); ST.queue.push({ at:at + 6.8, type:'mel', text:' Та я майже вчасно! 🙈', nick:MEL_NICK }); }
+    else if (g === 'AToR_37') G(1, 'мм ефектно виглядаєте =)');
+    else if (g === 'kokos-s7t') G(1, '👋');
+    else if (g === 'JohnS.T.A.L.K.E.R') { G(1, "доброго вечора всім. як справи? як здоров'я?"); G(5, 'бажаю приємної гри, тихої ночі та мирного неба всім'); }
+    else if (g === 'VovaZiLvova_UA') G(1, '👋👋😎👋👋');
+    else if (g === 'bonakvaa') G(1.4, 'Привіт ' + (seasonOf()[0] === 3 || xmasNow() ? 'Сніжинка ' : '') + S.name);
+    else if (g === 'ДімаОльховський') { const d = new Date(), m = d.getMonth(), q = d.getDate(); G(1.2, m === 11 && q >= 20 ? 'З Прийдешнім ' + S.name + ') ⛄❄️🎄' : m === 0 && q <= 14 ? 'З Новим роком ' + S.name + ') 🎄' : 'Привіт ' + S.name + ')'); }
+    else if (g === 'yojukvtymani13') G(rand(1, 2.5), 'привіт ❤️');
+    else if (g === 'Neshoooooo') { G(rand(1, 2.5), 'драсті'); ST.queue.push({ at:at + 4, type:'normal', text:' ' + pick(['neshooo драсті даруютепло', 'neshooooo дароу 👋👋']), nick:'LORN_b.r.o' }, { at:at + 5.2, type:'normal', text:' привіт Нешик 👋', nick:CAST.did.nick }, { at:at + 6.4, type:'normal', text:' Неш, пр-пр 👋', nick:CAST.evg.nick }); }
     else if (g === 'marsiv8759') { G(1, 'Привіт'); ST.queue.push({ at:at + 2.4, type:'normal', text:' Привіт, Марсів', nick:CAST.evg.nick }); G(3.6, 'Привіт Євген'); if (ST.tinky) G(5, 'Твінкі привіт'); }
     else if (g === 'Stoyn-heng111') { G(1.2, 'Вітаннячка. Незважаючи на усе погане сьогодні, я бажаю вам приємного стріму'); if (catK === 'game') G(9, '{mel}. Франшиза Метро тобі цікава???'); }
     else if (g === 'Димаподписчик') { G(1, '{mel} привет 💖'); ST.queue.push({ at:at + 2.5, type:'like', text:' лайк 👍', nick:g }); }
@@ -3496,7 +3602,7 @@ function beginStream(k, catK){
     else if (g === 'сергій_глядач') G(2, '{mel} милая красиво выглядишь'); });
   AU.level();
 }
-const SPONSORS = ['ДідГрає','Tinky_Twinky','LORN_b.r.o'];
+const SPONSORS = ['VovaZiLvova_UA','TheWarrior9921','kokos-s7t','ДідГрає','Tinky_Twinky','LORN_b.r.o'];
 function addChat(type, text, nick){
   const el = document.createElement('div'); el.className = 'msg ' + ({ troll:'troll', don:'don', sub:'sub', tease:'tease', mel:'mel', join:'join' }[type] || '');
   const col = type === 'system' ? '#ffd54d' : type === 'troll' ? '#ff8a8a' : type === 'mel' ? '#ff9ec4' : `hsl(${[...(nick || '')].reduce((a, ch) => a + ch.charCodeAt(0), 0) * 37 % 360},80%,72%)`;
@@ -3567,7 +3673,7 @@ function startBRB(){
   const Q = (d, nk, t, ty) => st.queue.push({ at:st.t + d, type:ty || 'normal', text:' ' + melN(t), nick:nk });
   Q(0, MEL_NICK, 'Ой... вибачте, треба відійти! 🙈 Я на хвилинку!', 'mel');
   Q(1.6, CAST.evg.nick, 'пішла)'); Q(3, CAST.did.nick, 'Водичка дає про себе знати 😂'); Q(4.6, 'LORN_b.r.o', 'бубачка ми чекаємо 🥺');
-  if (st.guestsIn.includes('Neshoooo')) Q(6.2, 'Neshoooo', 'чай не допивай))))');
+  if (st.guestsIn.includes('Neshoooooo')) Q(6.2, 'Neshoooooo', 'чай не допивай))))');
   Q(10.4, MEL_NICK, 'Я повернулась! 😅 Здається, водички було забагато', 'mel'); Q(11.8, CAST.evg.nick, 'з поверненням 🌝'); Q(12.6, CAST.did.nick, 'ну що, полегшало? 😂');
   S.stats.brb = (S.stats.brb || 0) + 1;
 }
@@ -3599,7 +3705,7 @@ function tellStory(){
     else { Q(1.6, CAST.evg.nick, pick(['Лорн, ми її вже раза 3-4 слухали','вже ' + n + '-й раз)'])); Q(3, CAST.did.nick, 'і ще раз послухаємо'); Q(3.9, CAST.did.nick, 'а може і не раз'); Q(5.2, 'LORN_b.r.o', 'євген о крутяк, значіт щє почую');
       if (st.guestsIn.includes('ty0l0ta91') || n >= 3) Q(6.4, 'ty0l0ta91', 'о, тут історія ' + n + ' раз буде'); }
     Q(7.6, CAST.evg.nick, 'у {mel} вічний конфлікт з бабками)');
-  } else { Q(1.6, 'Neshoooo', 'о, переправа через річку)))'); Q(3.2, CAST.evg.nick, 'так, треба Лорну розповісти, він не чув'); Q(4.6, 'LORN_b.r.o', 'бубачка, розказуй 🥺'); }
+  } else { Q(1.6, 'Neshoooooo', 'о, переправа через річку)))'); Q(3.2, CAST.evg.nick, 'так, треба Лорну розповісти, він не чув'); Q(4.6, 'LORN_b.r.o', 'бубачка, розказуй 🥺'); }
   const gain = Math.max(2, 10 - n * 1.5); st.bonus += gain; S.needs.happy = Math.min(100, S.needs.happy + 3);
   stext(SW / 2, SH * 0.2, sto.em + ' Історія! +' + Math.round(gain) + ' глядачів', '#ffe066');
   updStoryBtn();
@@ -3613,7 +3719,21 @@ function playScene(){
   if (st.catK === 'chat') pool.push(['school', winter ? 3 : 1.5]); else if (winter) pool.push(['school', 0.8]);
   if (st.catK === 'game' || st.catK === 'movie') pool.push(['strange', 1.2]);
   if (st.catK === 'game') pool.push(['rush', 1.5]);
-  if (st.guestsIn.includes('Neshoooo')) pool.push(['church', 1]);
+  if (st.guestsIn.includes('Neshoooooo')) pool.push(['church', 1]);
+  if (st.guestsIn.includes('Neshoooooo') && st.catK === 'movie') pool.push(['robocop', 3]);
+  const winterish = winter || [10, 11, 0, 1].includes(new Date().getMonth());
+  if (st.guestsIn.includes(SOFA) && winterish) pool.push(['cold', 2.5]);
+  if (st.guestsIn.includes(PHX)) pool.push(['phoenix', 3]);
+  if (st.guestsIn.includes(NESH)) pool.push(['cheeks', S.cheek > 0.3 ? 2.5 : 1]);
+  if (st.guestsIn.includes(REALK)) pool.push(['sql', 3]);
+  pool.push(['punish', 1.3]); pool.push(['late', 1]); pool.push(['ai', 1.2]); pool.push(['borsch', 1]); pool.push(['fair', 1]); pool.push(['school10', 0.8]); pool.push(['mute', 0.7]);
+  if (S.drive.lessons > 0 && !S.drive.license) pool.push(['courses', 2.5]);
+  if (st.catK === 'game') { pool.push(['race', 1]); pool.push(['chapter', 1]); if (S.diff === 'hard') pool.push(['onelife', 2]); }
+  pool.push(['bread', 1]); pool.push(['party', xmasNow() ? 2 : 0.7]);
+  if (S.needs.hunger < 70) pool.push(['kitchen', 2]);
+  if (st.catK === 'game') { pool.push(['skyrim', 1.2]); pool.push(['math', 1.2]); }
+  if (st.catK === 'music' || S.smus !== 'off') pool.push(['tune', st.catK === 'music' ? 3 : 0.8]);
+  if (st.guestsIn.includes(VERG)) { pool.push(['salad', xmasNow() ? 5 : 1.5]); pool.push(['hugs', 1.5]); }
   if (S.decor.pesa) pool.push(['pesa', 1.5]);
   if (S.decor.monkey) pool.push(['monkey', 1.5]);
   if (S.decor.goat) pool.push(['goat', 1.5]);
@@ -3633,7 +3753,35 @@ function playScene(){
   else if (id === 'strange') { Q(0, L, 'бу це будівля магів у нью йорку там сидіть доктор стрендж'); Q(1.5, E, 'ага, доктора'); }
   else if (id === 'rush') { Q(0, L, 'бу канчай рашить уже 4 години геймплею пройшла лишилося 9'); M(1.6, 'Лорне, я не рашу, я швиденько 😤'); Q(3, L, 'бу я вапшє то сірйозна'); }
   else if (id === 'neigh') { Q(0, D, '{mel}, а сусіди сьогодні як? Швабру тримаєш напоготові? 🧹'); M(1.6, S.neigh.won > S.neigh.lost ? 'Швабра завжди поруч 😤🧹' : 'Вони сильніші за мене... 😭'); Q(3, E, 'тук-тук хто там) сусіди)'); Q(4.4, L, 'бубачка не нервуй 🥺'); }
-  else if (id === 'church') { Q(0, 'Neshoooo', 'у католиків костел а не церква)))'); Q(1.6, D, 'хостел?'); Q(2.8, 'Neshoooo', 'к'); }
+  else if (id === 'church') { Q(0, 'Neshoooooo', 'у католиків костел а не церква)))'); Q(1.6, D, 'хостел?'); Q(2.8, 'Neshoooooo', 'к'); }
+  else if (id === 'sql') { Q(0, REALK, "select smile from mel where smile like 'lol%'"); Q(1.8, 'R8S6N', 'ти sql-щиця?)'); Q(3.2, REALK, 'це на sql ньому'); M(4.8, 'Я тільки пиріжковою мовою вмію 🥟'); }
+  else if (id === 'punish') { Q(0, L, 'бубачка ізвіні шо я тут разкудахтался, мутану себе на годинку'); Q(1.8, E, 'Лорн, головне, що ти усвідомив свою провину 😂'); Q(3.3, L, 'євген так, накажу сібя сам'); Q(4.8, 'burozubka', 'Лорн, накажи себе смачнючим бутером з чаєм 👌👍'); Q(6.4, L, 'кицян чай є але холодний шоб наказаніє було неприємним'); Q(8, D, 'думаю, що йому це подобається))'); Q(9.4, L, 'євген ви мене розкусили, я нєісправімий'); }
+  else if (id === 'late') { Q(0, L, 'бу доречі історія була така - зайшов на канал, стріма нема, чекав 5 хв, не дочекався, пішов. тепер вибачте за запізнення'); Q(2.2, E, 'Лорн, здоров 😂'); }
+  else if (id === 'ai') { Q(0, E, S.name + ', а якщо ші замінить стрімерів?'); Q(1.7, 'ty0l0ta91', 'про ші це фейк, він тільки допомагає'); Q(3.3, L, 'євген ші вже робе стріми ти не бачів 😭'); M(5, 'А щічки в нього є? Отож! 🍑'); }
+  else if (id === 'borsch') { Q(0, L, 'борщ окремо сметана за 30 грн ложка окремо'); Q(1.7, 'burozubka', 'Бульочка, тепер буду знати що в Києві нічого їсти немона 😂'); Q(3.2, D, 'чи шо )'); }
+  else if (id === 'fair') { Q(0, L, 'ну на ярмаркє тільки натуральне продається, натурпродуктт'); Q(1.7, 'burozubka', 'Лорн, натуральне бацили+ 😂'); Q(3.2, L, 'але бубачка не передиває через торт з ярмарки'); }
+  else if (id === 'school10') { Q(0, L, 'бу якшо я на 10 років помолодшаю то піду в школу знову 🐐'); Q(1.7, E, 'перший за парту)'); }
+  else if (id === 'mute') { Q(0, 'Lorn_2039', 'я щось наклацав тепер не можу писать в чат 🙈'); Q(1.8, 'Lorn_2039', 'бу так шо сьодня без лорна мабуть'); M(3.4, 'Лорне, я тебе і з другого акаунту впізнаю 😂'); }
+  else if (id === 'courses') { Q(0, E, 'А можна піти на повторні курси ще пару разів? 😂'); Q(1.6, 'marsiv8759', 'Можна Євген'); Q(3, NESH, 'щаплатиш і підеш())'); Q(4.6, 'marsiv8759', 'Черга буває, треба чекати місяць'); }
+  else if (id === 'race') { Q(0, E, 'Я вчора почав грати в андеграунд, зараз знаходжуся на 104-тій гонці)'); Q(1.9, E, 'Дуже хотілося спробувати 86-ту гонку, я пройшов її з 5-го разу)'); }
+  else if (id === 'chapter') { Q(0, D, 'третій стрім - третій розділ. Це харашьоо'); Q(1.7, E, 'далі буде тільки важче 😂'); Q(3, D, 'ну паєхалі'); }
+  else if (id === 'onelife') { Q(0, D, S.name + ' зараз так розіграється, шо піде на ачівку з одним життям'); M(1.8, 'Діду, не підказуй мені такого! 😅'); }
+  else if (id === 'cold') { Q(0, SOFA, 'на кварті холодно? опалення немає у тебе?'); Q(2, SOFA, 'я коли брату сказала, що тобі холодно, він зразу захотів тебе забрати до себе. каже, як така красуня буде мерзнути'); Q(4, E, "А куди з'їжджати, в село?)"); M(5.6, 'У мене плед і щічки, не замерзну 😊'); }
+  else if (id === 'phoenix') { const T = 'Tinky_Twinky'; Q(0, PHX, S.name + ') декілька хвилин тому притопав, і вивчаю твою кімнату) а гру тільки чутно)'); Q(1.8, T, 'Фенікс, любе підглядати я так розумію 😂 Притоптав і сидить мовчки'); Q(3.4, PHX, 'Фіолетовий, каву робив)'); Q(4.8, T, 'маккохве ?'); Q(6.2, PHX, 'Фіолетовий нескафе)'); }
+  else if (id === 'cheeks') { Q(0, NESH, 'тверк щоками))) смашного'); Q(1.6, D, 'хороріна'); M(3, 'Щічки танцюють самі, я ні до чого 🍑'); }
+  else if (id === 'bread') { Q(0, L, 'не треба любити чорний хліб його треба їсти'); Q(1.4, L, 'чорний хліб карисниц'); Q(3, E, 'дивись, щоб знову не прийшлося пити кукі колу 😂'); Q(4.4, D, 'ага. Забавно виглядає'); }
+  else if (id === 'party') { Q(0, E, S.name + ', ти ходяче свято)'); Q(1.5, L, 'перший завжди кращий 😂'); }
+  else if (id === 'kitchen') { Q(0, L, 'бубачка шо там по банке?'); Q(1.5, E, 'нямати і не на стрімі?'); Q(3, E, 'Бубачка пішла полювати на кухню'); }
+  else if (id === 'skyrim') { if (st.guestsIn.includes(VERG)) Q(0, VERG, 'опа поніслося)'); Q(1.3, E, 'схоже на скайрім)'); Q(2.7, 'Tinky_Twinky', 'гра багована'); }
+  else if (id === 'math') { Q(0, E, S.name + ', у тебе математичний склад розуму, для тебе всі загадки на один зубік 😂'); M(1.8, 'Два пиріжки плюс два пиріжки — це обід! 🥟'); }
+  else if (id === 'tune') { Q(0, L, 'музика очінь лучше чем була'); Q(1.5, D, 'музичка чьотко в тєму'); }
+  else if (id === 'robocop') { Q(0, 'Neshoooooo', 'робокопа навіть після смерті змусили працювати на старій роботі))))'); Q(1.8, D, 'Нешо ахаха'); }
+  else if (id === 'hugs') { Q(0, VERG, 'Дідусику, я з тобою хоч 24/7 буду обійматися, я тебе поважаю сильно 🤗'); Q(1.8, D, 'Вергілій, ну ти ото як скажеш канєшна'); Q(3.2, VERG, 'Дідусику, так ти мене на всі ці слова мотивуєш, це твоя заслуга 😉'); }
+  else if (id === 'salad') {
+    Q(0, VERG, xmasNow() ? "я салатик наготував вже, осталося покупатися, побритися і можна св'яткувати 🥗" : 'я салатик наготував вже 🥗'); Q(1.7, D, 'шо за салат, Вергілій? З мазіком сподіваюсь?');
+    Q(3.4, VERG, "Дідудусю, ну звіісно ж з мазіком 😎 оселедчик під шубкою, я його з'їм і одразу буду олів'є готувати 🤤"); Q(5.4, E, "Пам'ятаю, минулого разу Вергілій з'їв відро олів'є)"); Q(6.9, VERG, "Євгенчіку пам'ять відмінна 🔥 тримай п'ятюню 👏");
+    Q(8.4, D, "Вергілій, а шо цього року буде? Окрім шуби та олів'є?"); Q(10, VERG, 'Дідусь, тримання за шлунок після цих 2х салатів, як і кожен рік 😁'); Q(11.4, D, 'план надійний)'); Q(12.6, L, 'от паразіт 😂');
+  }
   else if (id === 'pesa') { Q(0, E, '{mel}, а твій Песа хропить?)'); M(1.6, 'Песа іграшковий, він хропить тільки в моїй уяві 🐶'); Q(3, L, 'песа солодесенький 🥺');
     if (S.decor.monkey) Q(4.4, D, '{mel}, ти перевір, вони там з Мавпунчиком ще не створили новий вид?'); }
   else if (id === 'monkey') { M(0, 'А хто це в нас тут? Мавпунчик! 🐒'); st.showToy = { em:'🐒', t:4 }; Q(1.4, D, 'ахаха'); Q(2.4, E, 'Мавпунчик топ)'); Q(3.4, L, 'мавпунчику прівітік 🥺'); st.bonus += 4; }
@@ -3649,8 +3797,8 @@ function startFarewell(){
   q(1.7, 'normal', melN(pick(['Ну тоді всім пока','надобраніч, {mel} 👴','бувай, {mel}, гарних снів'])), CAST.did.nick);
   q(2.6, 'normal', 'солодесеньких пухкесеньких пиріжечькуси', CAST.lorn.nick);
   q(3.3, 'normal', 'євген пакакулі броу', CAST.lorn.nick);
-  q(4.0, 'normal', 'бб Лорн', CAST.evg.nick);
-  const BYE = { freeeng01:['добраніч всім'], Neshoooo:['бай','спи вже'], marsiv8759:['бувай, {mel}!'] };
+  q(4.0, 'normal', pick(['бб Лорн', 'бай-бай Лорн', 'всім на добраніч 👋', [5, 6].includes(new Date().getDay()) || xmasNow() ? 'завтра вихідний, можна не спати взагалі 😂' : 'бб Лорн']), CAST.evg.nick);
+  const BYE = { roxolana1527:['Всім пока 👋❤️'], 'PhoenixBird-y6s':['бувайте))'], 'VovaZiLvova_UA':['👋👋👋'], 'JohnS.T.A.L.K.E.R':['тихої ночі та мирного неба всім'], 'Вергилий_21':['бувай, Колобочок 🤗','па-па, Цукерочко 🌹'], freeeng01:['добраніч всім'], Neshoooooo:['бай','спи вже'], marsiv8759:['бувай, {mel}!'] };
   let t = 4.6; for (const g of st.guestsIn) { q(t, 'normal', melN(pick(BYE[g] || ['допобачення!','надобраніч!','па-па 👋','до зустрічі 💗'])), g); t += 0.6; }
   q(t + 0.2, 'normal', pick(['надобраніч 💗','па-па 👋','до завтра!']), nick());
   st.byeAt = st.t + t + 1.6; st.saidBye = true; st.mel.happyT = 3;
@@ -3716,17 +3864,17 @@ function updateStream(dt){
         }
       }
       else if (joined && Math.random() < 0.55) { const k = pick(mainK), c = CAST[k]; addChat('normal', ' ' + melN(pickNew(k, c.lines)), c.nick); }
-      else if (st.guestsIn.length && Math.random() < 0.3) addChat('normal', ' ' + melN(pickNew('guest', GUEST_LINES)), pick(st.guestsIn));
+      else if (st.guestsIn.length && Math.random() < 0.3) { const g = pick(st.guestsIn), own = GUEST_SAY[g]; addChat('normal', ' ' + melN(own && Math.random() < 0.65 ? pickNew('say_' + g, own) : pickNew('guest', GUEST_LINES)), g); }
       else addChat('normal', ' ' + melN(pickNew('crowd', Math.random() < 0.45 ? st.cat.chat : CHAT)), nick());
     }
     const due = st.queue.filter(q => st.t >= q.at).sort((x, y) => x.at - y.at); if (due.length) st.queue = st.queue.filter(q => st.t < q.at);
-    for (const q of due) { { const ty = q.type === 'like' || q.type === 'lazy' ? 'normal' : q.type; addChat(ty, q.text, q.nick); if (q.add) st.guestsIn.push(q.add);
+    for (const q of due) { { const ty = q.type === 'like' || q.type === 'lazy' ? 'normal' : q.type; addChat(ty, q.text, q.nick); if (q.add) st.guestsIn.push(q.add); if (q.rox) { st.bonus += 10; st.mel.happyT = 2.5; S.needs.happy = Math.min(100, S.needs.happy + 10); S.stats.rox = (S.stats.rox || 0) + 1; checkAch(); AU.level(); sburst(SW / 2, SH * 0.4, 26, ['#ffd54d', '#ff9ec4', '#fff'], 260); stext(SW / 2, SH * 0.24, '👑 Рідкісна гостя: Роксолана! +10 глядачів', '#ffe066'); }
       if (q.type === 'like') { st.bonus += 2; st.caught++; stext(SW * 0.75, SH * 0.3, '👍 +1', '#ffe066'); AU.coin(); }
       if (q.type === 'lazy') { S.needs.energy = Math.min(100, S.needs.energy + 8); stext(SW / 2, SH * 0.22, '⚡ +8 енергії — лінь забрали!', '#9fffb0'); st.mel.happyT = 1; }
       if (q.fx) q.fx(); } }
     dogStream(st, dt);
     st.sceneT -= dt;
-    if (st.sceneT <= 0 && !st.farewell && st.scenes < 3) { st.sceneT = rand(35, 70); playScene(); }
+    if (st.sceneT <= 0 && !st.farewell && st.scenes < 6) { st.sceneT = rand(26, 48); playScene(); }
     if (!st.lowSaid && st.guestsIn.includes('freeeng01') && st.viewers < 6 && st.t > 20) { st.lowSaid = true; addChat('normal', ' ви двоє тільки лишилися в чаті?', 'freeeng01'); }
     for (const el of $('chat').querySelectorAll('.msg.troll')) {
       if (!el.dataset.done && st.t - +el.dataset.t > 5) { el.dataset.done = '1'; el.classList.add('miss'); st.missed++; st.bonus -= 3; S.needs.happy = Math.max(0, S.needs.happy - 2); st.mel.sadT = 0.6; if (!st.calmed && (st.missed >= 2 || S.needs.happy < 35)) { st.calmed = true; st.queue.push({ at:st.t + 1.5, type:'normal', text:' бубачка ти головне не нервуй', nick:'LORN_b.r.o' }); } }
@@ -4055,7 +4203,7 @@ function renderProfile(){
   h += `</div><div class="card"><b>📅 Календар</b><div class="note" style="margin:4px 0 6px">Сьогодні ${fmtDate(nowD)} ${nowD.getFullYear()}${HOLY ? ' · ' + HOLY.em + ' <b>' + escapeHtml(HOLY.name) + '</b>' : ''}</div>`;
   for (const hd of up) h += `<div class="row"><span>${hd.em} ${escapeHtml(hd.name)}<br><small style="opacity:.7">${fmtDate(hd.date)}</small></span><b>${daysTxt(hd.days)}</b></div>`;
   h += `</div><div class="card"><b>👥 Ніки глядачів</b>
-    <div class="note">Впиши ніки своїх глядачів — кожен з нового рядка або через кому. Вони писатимуть у чат, донатитимуть і підписуватимуться. Тролями вони не бувають ніколи. Дід, Лорн, Євген, Марсів, Neshoooo та інші постійні гості вже вбудовані.</div>
+    <div class="note">Впиши ніки своїх глядачів — кожен з нового рядка або через кому. Вони писатимуть у чат, донатитимуть і підписуватимуться. Тролями вони не бувають ніколи. Дід, Лорн, Євген, Марсів, Neshoooooo та інші постійні гості вже вбудовані.</div>
     <textarea class="fans" id="fansIn" placeholder="наприклад:
 kotyk_ua
 Olenka
@@ -4063,17 +4211,18 @@ PirogMaster">${escapeHtml((S.fans || []).join('\n'))}</textarea>
     <button class="btn g" id="fansOk">💾 Зберегти ніки (${(S.fans || []).length})</button></div>
     <div class="card"><b>💾 Збереження</b><div class="note">Прогрес зберігається сам, але тільки в цьому браузері. Щоб перенести його на інший телефон чи ПК, скористайся кодом.</div>
     <div style="display:flex;gap:6px;margin-top:8px"><button class="btn g" id="pExp" style="flex:1">📤 Забрати</button><button class="btn g" id="pImp" style="flex:1">📥 Вставити</button></div></div>
+    <div class="card"><div class="row"><span>📬 Повідомлення: лист за ніком</span><button class="btn g" id="pMsg">Відкрити</button></div></div>
     <div class="card"><div class="row"><span>📖 Сюжет «Шлях Мел»</span><button class="btn g" id="pStory">Відкрити</button></div><div class="row"><span>🎄 Новорічна листівка</span><button class="btn g" id="pCard">Відкрити</button></div></div>
     <div class="card"><b>🎚 Складність ігор</b><div class="note">Впливає на стріми, обід і всі міні-ігри. В аркаді PIROG PANIC складність обирається окремо.</div>${diffHtml()}</div>
     <div class="card"><div class="row"><span>🎵 Музика</span><button class="btn g" id="pMus">${S.music === 'off' ? 'Вимк.' : (TRACKS.find(t => t.id === S.music) || {}).em + ' Обрати'}</button></div>
     <div class="row"><span>🎧 Музика стрімів</span><button class="btn g" id="pSMus">${S.smus === 'off' ? 'Вимк.' : S.smus === 'own' ? '📁 Своя' : '💙 Blue Dream'}</button></div>
     <div class="row"><span>🔊 Звук</span><button class="btn g" id="pSound">${S.sound ? 'Увімк.' : 'Вимк.'}</button></div>
     <div class="row"><span>🗑 Почати спочатку</span><button class="btn g" id="pReset">Скинути</button></div></div>
-    <div class="note" style="text-align:center;padding-bottom:10px">ТАМЕЛОЧІ 3.1 · 1 хв = 1 ігрова година<br>Музика стрімів: Cheel — Blue Dream</div>`;
+    <div class="note" style="text-align:center;padding-bottom:10px">ТАМЕЛОЧІ 3.5 · 1 хв = 1 ігрова година<br>Музика стрімів: Cheel — Blue Dream</div>`;
   $('profile').innerHTML = h;
   $('pSound').onclick = () => { S.sound = !S.sound; save(); if (!S.sound) SMUS.stop(); renderProfile(); };
   $('pSMus').onclick = () => streamMusicSheet();
-  bindDiff($('profile')); $('pExp').onclick = exportSheet; $('pStory').onclick = storySheet; $('pImp').onclick = importSheet; $('pCard').onclick = () => showCard();
+  bindDiff($('profile')); $('pExp').onclick = exportSheet; $('pStory').onclick = storySheet; $('pMsg').onclick = msgSheet; $('pImp').onclick = importSheet; $('pCard').onclick = () => showCard();
   $('pBio').onclick = editBio; $('pGuide').onclick = showGuide;
   $('pMus').onclick = () => { AU.init(); musicSheet(); };
   $('fansOk').onclick = () => {
@@ -4147,12 +4296,12 @@ sizeRoom();
   if (fresh) { queueMail(90); setTimeout(() => toast('😴 Мел ще спить — тапни по ній, щоб розбудити'), 700); }
   else if (rep && away > 120) { showAway(rep); const ok = $('mOk'); if (ok) ok.onclick = () => { closeModal(); setTimeout(holidayGreet, 350); }; } else if (!holidayGreet() && S.phase === 'live') say(pick(PHR.hello));
 }
-$('siteBtn').href = siteUrl();
+$('siteBtn').href = siteUrl(); $('msgBtn').onclick = () => { AU.tap(); msgSheet(); };
 $('quest').onclick = () => { AU.tap(); storySheet(); };
 if (cardDue() && !fresh0) setTimeout(() => { if (cardDue() && !MG && !ST && !S.sleeping && !$('modal').classList.contains('on')) showCard(); }, 1500);
 if (navigator.storage && navigator.storage.persist) window.addEventListener('pointerdown', () => { try { navigator.storage.persist().catch(() => {}); } catch (e) {} }, { once:true });
 requestAnimationFrame(frame);
-window.__tamel = { queueMail, mailTick, takePhoto, trendToday, topicLvl, holidaysOf, upcomingHolidays, holidayGreet, MUS, showAway, get S(){ return S; }, set S(v){ S = v; }, girl, startStream, openPirog, applyAway, tickNeeds, get ST(){ return ST; }, get MG(){ return MG; }, openCity, cityGo, showCard, cardDue, saveCode, readCode, chReady, storySheet, STORY, finishChapter, mg:{ startMega, startWalk, startTrain, startKing, busGame, shopGame, startDrive, startSushi, mopGame, startDucks, startYoga }, mgSize:() => [MW, MH], startNoise, get NOISE(){ return NOISE; }, PF, CFG, save, refresh, hatch };
+window.__tamel = { findLetter, LETTERS, GUESTS, queueMail, mailTick, takePhoto, trendToday, topicLvl, holidaysOf, upcomingHolidays, holidayGreet, MUS, showAway, get S(){ return S; }, set S(v){ S = v; }, girl, startStream, openPirog, applyAway, tickNeeds, get ST(){ return ST; }, get MG(){ return MG; }, openCity, cityGo, showCard, cardDue, saveCode, readCode, chReady, storySheet, STORY, finishChapter, mg:{ startMega, startWalk, startTrain, startKing, busGame, shopGame, startDrive, startSushi, mopGame, startDucks, startYoga }, mgSize:() => [MW, MH], startNoise, get NOISE(){ return NOISE; }, updateStream, PF, CFG, save, refresh, hatch };
 })();
 </script>
 <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>

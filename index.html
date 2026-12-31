@@ -160,6 +160,7 @@ nav a:hover,nav a:focus-visible{background:var(--pink);color:#4a1f33;outline:non
 <section class="band" id="fans"><div class="wrap">
   <h2>Творчість послідовників культу</h2>
   <div class="fans">
+    <div class="card fan"><div class="em">👑</div><h3>Головний фанат Мел</h3><p>Канал Melneem fans: найсмішніші, найкринжовіші й наймиліші моменти зі стрімів, меми, реакції та цитати Мел.</p><a class="btn hot" href="https://www.youtube.com/@Meelnemmomens" style="align-self:flex-start">▶ Дивитися моменти</a></div>
     <div class="card fan"><div class="em">🥟</div><h3>Гра ТАМЕЛОЧІ</h3><p>Тамагочі зі стрімеркою Мел: годуй пиріжками, ловлячи їх ротом, вдягай, обставляй кімнату й веди стріми на чотирьох платформах. У чаті — Євген, Дід, Лорн і вся банда.</p><a class="btn hot" href="game/" style="align-self:flex-start">🥟 Грати</a><span class="note">Працює на телефоні й ПК. Можна додати на головний екран як застосунок.</span></div>
     <div class="card fan"><div class="em">🎵</div><h3>Пісня «Тамелочі»</h3><p>Кавай-поп гімн щекатізму: пиріжки, щічки, Песа, Мавпунчик і пиріжечькуси на фінал. Кліп буде зроблено з кадрів гри.</p><span class="tag">у роботі</span></div>
     <div class="card fan"><div class="em">🎨</div><h3>Твоя робота тут</h3><p>Малюнки, меми, пісні, відео про Мел — надсилай у Телеграм, найкраще потрапить на цю стіну.</p><a class="btn hot" href="https://t.me/melneemstream" style="align-self:flex-start">Надіслати в Телеграм</a></div>
@@ -211,6 +212,7 @@ footer b{font-family:Rubik,Nunito,system-ui,sans-serif;font-size:22px}footer a{f
 {
 const L=[
  ['YouTube','@melneemgame','https://www.youtube.com/@melneemgame','▶','#ff3b5c'],
+ ['Фан-канал','моменти зі стрімів','https://www.youtube.com/@Meelnemmomens','👑','#c0457a'],
  ['Twitch','melneem','https://www.twitch.tv/melneem','◆','#9146ff'],
  ['TikTok','@melneem','https://www.tiktok.com/@melneem','♪','#111'],
  ['Телеграм','melneemstream','https://t.me/melneemstream','✈','#2aa3e0'],
@@ -240,6 +242,7 @@ document.getElementById('next').textContent=best.n===0?`🎂 Сьогодні: $
 #mus.on .eq i{animation:eq .8s ease-in-out infinite}#mus.on .eq i:nth-child(2){animation-delay:.2s}#mus.on .eq i:nth-child(3){animation-delay:.4s}
 @keyframes eq{50%{height:16px}}
 #hint{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:9;background:#4a1f33;color:#ffe6f0;font-weight:800;font-size:14px;padding:8px 14px;border-radius:99px;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+@media(max-width:760px){nav .wrap{overflow-x:auto;scrollbar-width:none}nav .wrap::-webkit-scrollbar{display:none}nav b,nav a{flex:0 0 auto;white-space:nowrap}}
 </style>
 <button id="mus" aria-pressed="false"><span class="eq"><i></i><i></i><i></i></span><span id="musT">Музика</span></button>
 <div id="hint">🎵 Торкнись будь-де — заграє мелодія</div>
