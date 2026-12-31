@@ -1,0 +1,17 @@
+{
+  "name": "ТАМЕЛОЧІ — тамагочі зі стрімеркою Мел",
+  "short_name": "Тамелочі",
+  "description": "Годуй Мел пиріжками, веди стріми, вдягай і обставляй кімнату.",
+  "lang": "uk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff7fb",
+  "theme_color": "#ffd3e4",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

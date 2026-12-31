@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Культ ЩЕКАТІЗМУ · MELNEEM</title>
+<link rel="icon" href="game/icon-192.png">
+<link rel="apple-touch-icon" href="game/apple-touch-icon.png">
+<meta name="theme-color" content="#ff8fb8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3ee,#2a1420);--card:light-dark(#fff8fb,#3a1d2c);--ink:light-dark(#4a1f33,#ffe6f0);--soft:light-dark(#8c5470,#d7a6bd);--pink:#ff8fb8;--yel:#ffe27a;--cherry:#e8335c;--line:light-dark(#f6bcd2,#5a2c44)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Nunito,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4.4vw,42px);font-weight:800;margin-bottom:18px}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.card{background:var(--card);border-radius:26px;padding:20px;box-shadow:0 6px 0 var(--line)}
+.note{font-size:13px;color:var(--soft)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;padding:8px max(5vw,16px);overflow-x:auto}
+nav b{font-family:Rubik,Nunito,system-ui,sans-serif;font-weight:800;margin-right:auto;white-space:nowrap}
+nav a{flex:none;text-decoration:none;font-weight:800;font-size:14px;padding:10px 12px;border-radius:99px}
+nav a:hover,nav a:focus-visible{background:var(--pink);color:#4a1f33;outline:none}
+</style>
+<nav><div class="wrap"><b>🍑 MELNEEM</b><a href="#live">Стріми</a><a href="#works">Роботи</a><a href="#cult">Культ</a><a href="#holy">Календар</a><a href="#fans">Творчість</a><a href="game/">🥟 Гра</a><a href="#about">Про Мел</a></div></nav>
+
+<style>
+.hero{background:linear-gradient(160deg,var(--pink) 0%,#ffb3cf 55%,var(--yel) 130%);color:#4a1f33}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,72px);font-weight:800}
+.hero p{font-size:18px;max-width:34ch;margin:14px 0 22px;font-weight:700}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:99px;font-weight:800;text-decoration:none;background:#fff;color:#4a1f33;box-shadow:0 4px 0 #c9577f;transition:transform .15s}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:3px solid #fff}
+.btn.hot{background:var(--cherry);color:#fff;box-shadow:0 4px 0 #9c1b3a}
+.chibi{width:100%;max-width:460px;justify-self:center;aspect-ratio:1}
+.chibi .ch{animation:puff 2.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes puff{50%{transform:scale(1.12)}}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.chibi{max-width:300px;order:-1}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>Культ безмежних щічок</h1>
+    <p>Ігри, реакції, тепла балачка і щекатізм. Заходь на стрім — тут завжди раді, а Євген уже написав «перший)».</p>
+    <div class="cta"><a class="btn hot" href="https://www.twitch.tv/melneem">● Дивитись наживо</a><a class="btn" href="https://www.youtube.com/@melneemgame">▶ YouTube</a><a class="btn" href="https://melneem.donatik.io">💗 Підтримати</a><a class="btn" href="game/">🥟 Грати в Тамелочі</a></div>
+  </div>
+  <svg class="chibi" viewBox="0 0 400 400" role="img" aria-label="Чібі-Мел з великими щічками та пиріжком">
+    <defs><radialGradient id="sk" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#fff1e8"/><stop offset="1" stop-color="#ffd9c4"/></radialGradient>
+    <radialGradient id="bl"><stop offset="0" stop-color="#ff6f9a" stop-opacity=".75"/><stop offset="1" stop-color="#ff6f9a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c79a6e"/><stop offset="1" stop-color="#a87a52"/></linearGradient></defs>
+    <circle cx="200" cy="215" r="170" fill="#fff" opacity=".35"/>
+    <ellipse cx="200" cy="378" rx="120" ry="14" fill="#c9577f" opacity=".25"/>
+    <path d="M110 380c0-70 40-100 90-100s90 30 90 100z" fill="#ffa9c8"/><path d="M175 300h50l-25 26z" fill="#fff"/>
+    <path d="M78 190c-8 90 10 150 34 170l20-120zM322 190c8 90-10 150-34 170l-20-120z" fill="url(#hr)"/>
+    <ellipse cx="200" cy="200" rx="118" ry="108" fill="url(#sk)"/>
+    <ellipse class="ch" cx="128" cy="232" rx="36" ry="26" fill="url(#bl)"/><ellipse class="ch" cx="272" cy="232" rx="36" ry="26" fill="url(#bl)"/>
+    <path d="M82 180c0-80 60-112 118-112s118 32 118 112c-30-34-60-46-74-48 6 14 4 26-2 34-16-26-48-40-82-36 8 8 10 18 6 26-26-10-58 0-84 24z" fill="url(#hr)"/>
+    <path d="M196 72c-6-22 14-34 28-26-14 2-20 12-14 26z" fill="#a87a52"/>
+    <g fill="#3b2a2a"><ellipse cx="152" cy="198" rx="17" ry="21"/><ellipse cx="248" cy="198" rx="17" ry="21"/></g>
+    <g fill="#3fa66a"><ellipse cx="152" cy="203" rx="12" ry="14"/><ellipse cx="248" cy="203" rx="12" ry="14"/></g>
+    <g fill="#fff"><circle cx="146" cy="192" r="6"/><circle cx="242" cy="192" r="6"/><circle cx="158" cy="210" r="2.6"/><circle cx="254" cy="210" r="2.6"/></g>
+    <ellipse cx="200" cy="250" rx="13" ry="10" fill="#c94a6a"/><ellipse cx="200" cy="255" rx="7" ry="4" fill="#ff8fa8"/>
+    <g transform="translate(268 300) rotate(-14)"><ellipse rx="44" ry="24" fill="#e7a24c"/><ellipse rx="40" ry="19" fill="#f3bd6a"/><path d="M-26-4q8-10 16 0q8-10 16 0q8-10 16 0" stroke="#c97f2e" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+    <circle cx="240" cy="318" r="14" fill="#ffd9c4"/>
+    <text x="330" y="96" font-family="Rubik" font-weight="800" font-size="30" fill="#4a1f33" transform="rotate(12 330 96)">ам!</text>
+  </svg>
+</div></header>
+
+<style>
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.lk{display:flex;align-items:center;gap:14px;min-height:76px;padding:14px 16px;border-radius:22px;text-decoration:none;color:#fff;font-weight:800;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .15s}
+.lk:hover,.lk:focus-visible{transform:translateY(-3px);outline:3px solid var(--ink)}
+.lk i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.22);font-style:normal;font-family:Rubik,Nunito,system-ui,sans-serif;font-size:20px}
+.lk span{display:block;font-size:13px;font-weight:700;opacity:.9}
+.sched{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sched b{font-family:Rubik,Nunito,system-ui,sans-serif}
+</style>
+<section class="band" id="live"><div class="wrap">
+  <h2>Де знайти Мел</h2>
+  <div class="links" id="links"></div>
+  <div class="card sched"><b>🗓 Коли стріми:</b><span>розклад — допишіть сюди дні та години, щоб новенькі знали, коли приходити</span></div>
+</div></section>
+
+<style>
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.vid{display:block;text-decoration:none;border-radius:24px;overflow:hidden;background:var(--card);box-shadow:0 6px 0 var(--line);transition:transform .15s}
+.vid:hover,.vid:focus-visible{transform:translateY(-3px);outline:3px solid var(--pink)}
+.vid .pic{aspect-ratio:16/9;display:grid;place-items:center;font-size:64px;position:relative}
+.vid .pic::after{content:"▶";position:absolute;right:12px;bottom:10px;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--cherry);display:grid;place-items:center;font-size:16px}
+.vid div:last-child{padding:14px 16px}
+.vid h3{font-size:20px}.vid p{margin:6px 0 0;color:var(--soft);font-size:15px}
+</style>
+<section class="band" id="works" style="background:color-mix(in srgb,var(--yel) 35%,var(--bg))"><div class="wrap">
+  <h2>Визначні роботи</h2>
+  <div class="vids" id="vids"></div>
+  <p class="note">Описи до відео — чернетка, підправте під справжній зміст.</p>
+</div></section>
+
+<style>
+.cult{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:start}
+.tab{background:linear-gradient(#fff8fb,#ffeef5);color:#4a1f33;border-radius:120px 120px 26px 26px;padding:60px 26px 26px;box-shadow:0 8px 0 #f0a2c0;border:3px solid #fff}
+.tab h3{text-align:center;font-size:26px;margin-bottom:12px}
+.tab ol{margin:0;padding-left:1.4em;display:grid;gap:8px;font-weight:700}
+.tab li::marker{font-family:Rubik,Nunito,system-ui,sans-serif;font-weight:800;color:var(--cherry)}
+@media(max-width:760px){.cult{grid-template-columns:1fr}}
+</style>
+<section class="band" id="cult"><div class="wrap cult">
+  <div>
+    <h2>Витоки щекатізму</h2>
+    <p>Щекатізм — справжнє, автокефальне й канонічне вчення про безмежні щічки Мел. Щічки — символ і тотем культу: вони надихають послідовників на донати, приємні балачки й легкі стріми.</p>
+    <p>Головна заповідь — обожнювати щічки Мел. Думати, що вони некрасиві, суворо заборонено.</p>
+    <a class="btn hot" href="https://sites.google.com/view/melneem/cult">🎬 Фільм «Культ щекатізму — найзагадковіше вчення»</a>
+  </div>
+  <div class="tab">
+    <h3>Скрижаль заповідей</h3>
+    <ol>
+      <li>Обожнюй щічки Мел. Сумніватися в них — гріх.</li>
+      <li>Євген завжди заходить першим. Не сперечайся з долею.</li>
+      <li>Прощаючись, кажи «солодесеньких пухкесеньких пиріжечькуси».</li>
+      <li>Коза — тотемна тварина каналу. Скакати на ній дозволено Євгену.</li>
+      <li>Історію про бабку в плацкарті слухай і ще раз, і не раз.</li>
+      <li>Нагадуй Мел пити теплу водичку.</li>
+      <li>Не проси Мел не позіхати. Хіба що ще годину.</li>
+    </ol>
+    <p class="note" style="margin:12px 0 0;text-align:center;color:#8c5470">Заповіді 2–7 — пропозиція, правте як завгодно.</p>
+  </div>
+</div></section>
+
+<style>
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;max-width:620px}
+.day{display:flex;gap:14px;align-items:center}
+.day .d{flex:none;width:74px;height:74px;border-radius:50%;background:var(--pink);color:#4a1f33;display:grid;place-items:center;text-align:center;font-family:Rubik,Nunito,system-ui,sans-serif;font-weight:800;line-height:1;font-size:26px}
+.day .d small{display:block;font-size:12px;font-weight:600;margin-top:3px}
+.day b{display:block;font-family:Rubik,Nunito,system-ui,sans-serif;font-size:18px}.day span{color:var(--soft);font-size:15px}
+.next{margin-top:16px;font-weight:800}
+</style>
+<section class="band" id="holy" style="background:color-mix(in srgb,var(--pink) 30%,var(--bg))"><div class="wrap">
+  <h2>Святий календар</h2>
+  <div class="cal" id="cal"></div>
+  <p class="next" id="next"></p>
+</div></section>
+
+<style>
+.fans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fan{display:flex;flex-direction:column;gap:10px}
+.fan .em{font-size:46px;line-height:1}.fan h3{font-size:24px}.fan p{margin:0;color:var(--soft)}
+.tag{align-self:flex-start;font-size:13px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--yel);color:#4a1f33}
+</style>
+<section class="band" id="fans"><div class="wrap">
+  <h2>Творчість послідовників культу</h2>
+  <div class="fans">
+    <div class="card fan"><div class="em">🥟</div><h3>Гра ТАМЕЛОЧІ</h3><p>Тамагочі зі стрімеркою Мел: годуй пиріжками, ловлячи їх ротом, вдягай, обставляй кімнату й веди стріми на чотирьох платформах. У чаті — Євген, Дід, Лорн і вся банда.</p><a class="btn hot" href="game/" style="align-self:flex-start">🥟 Грати</a><span class="note">Працює на телефоні й ПК. Можна додати на головний екран як застосунок.</span></div>
+    <div class="card fan"><div class="em">🎵</div><h3>Пісня «Тамелочі»</h3><p>Кавай-поп гімн щекатізму: пиріжки, щічки, Песа, Мавпунчик і пиріжечькуси на фінал. Кліп буде зроблено з кадрів гри.</p><span class="tag">у роботі</span></div>
+    <div class="card fan"><div class="em">🎨</div><h3>Твоя робота тут</h3><p>Малюнки, меми, пісні, відео про Мел — надсилай у Телеграм, найкраще потрапить на цю стіну.</p><a class="btn hot" href="https://t.me/melneemstream" style="align-self:flex-start">Надіслати в Телеграм</a></div>
+  </div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.nick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.nick span{padding:6px 12px;border-radius:99px;background:var(--bg);font-weight:800;font-size:14px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:12px}.facts dt{color:var(--soft)}.facts dd{margin:0;font-weight:800}
+.order ul{margin:10px 0;padding-left:1.2em;display:grid;gap:6px}
+details{margin-top:12px}summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about" style="background:color-mix(in srgb,var(--yel) 35%,var(--bg))"><div class="wrap">
+  <h2>Про Мел</h2>
+  <div class="about">
+    <div class="card">
+      <h3>Вона ж…</h3>
+      <div class="nick"><span>Верховна жриця</span><span>Мамина Бульочка</span><span>Колобочок</span><span>Бульочка Еклєрівна</span><span>Булачка</span><span>Бубачка</span><span>Бусінка</span></div>
+      <dl class="facts"><dt>Ім'я</dt><dd>Мел</dd><dt>Вік</dt><dd>69 або 96 😏</dd><dt>Звідки</dt><dd>планета Земля, Київ</dd><dt>Що на каналі</dt><dd>ігри, реакції, щекатізм</dd></dl>
+      <details><summary>🖥 На чому стрімить</summary><dl class="facts"><dt>Процесор</dt><dd>Ryzen 7 7800X3D</dd><dt>Відеокарта</dt><dd>RTX 4070 Ti</dd><dt>Плата</dt><dd>B650</dd><dt>Пам'ять</dt><dd>32 ГБ</dd><dt>Живлення</dt><dd>Enermax 750 Вт</dd></dl></details>
+    </div>
+    <div class="card order">
+      <h3>🎮 Замовити проходження</h3>
+      <ul>
+        <li><b>1000 грн + ціна гри</b> — два стріми, кожен щонайменше 5 годин.</li>
+        <li>Якщо гра сподобається — пройде до кінця.</li>
+        <li>Спершу спитай, чи Мел погодиться на цю гру. Непогоджене замовлення можуть не прийняти, без повернення коштів.</li>
+        <li>Найімовірніше не візьме: симулятори, стратегії, онлайн-ігри.</li>
+      </ul>
+      <a class="btn hot" href="https://melneem.donatik.io">Замовити через Донатік</a>
+    </div>
+  </div>
+</div></section>
+
+<style>
+footer{background:#4a1f33;color:#ffe6f0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer b{font-family:Rubik,Nunito,system-ui,sans-serif;font-size:22px}footer a{font-weight:800}
+</style>
+<footer class="band"><div class="wrap">
+  <b>🍑 Культ ЩЕКАТІЗМУ</b>
+  <span>Співпраця: <a href="mailto:business.gob@gmail.com">business.gob@gmail.com</a></span>
+  <span>Україна, Київ</span>
+</div></footer>
+
+<script>
+{
+const L=[
+ ['YouTube','@melneemgame','https://www.youtube.com/@melneemgame','▶','#ff3b5c'],
+ ['Twitch','melneem','https://www.twitch.tv/melneem','◆','#9146ff'],
+ ['TikTok','@melneem','https://www.tiktok.com/@melneem','♪','#111'],
+ ['Телеграм','melneemstream','https://t.me/melneemstream','✈','#2aa3e0'],
+ ['Instagram','melneem_','https://www.instagram.com/melneem_','◎','#d6307a'],
+ ['SoundCloud','музика','https://on.soundcloud.com/1lNdz1GFQy6QlFDai3','☁','#ff6a1a'],
+ ['Донатік','підтримати 😇','https://melneem.donatik.io','♥','#e8335c']];
+document.getElementById('links').innerHTML=L.map(l=>`<a class="lk" style="background:${l[4]}" href="${l[2]}"><i>${l[3]}</i><div>${l[0]}<span>${l[1]}</span></div></a>`).join('');
+const V=[
+ ['XjTDrX_VTrM','МЄГАдерун','🥔','Легендарний деруновий епос.','#ffe27a'],
+ ['D1PB59v3uAU','ТРУрепчік','🤸','Реп від верховної жриці.','#ffb3cf'],
+ ['6vXgAQP4czI','Поезія ХОКУ','🧸','Хоку, від яких тануть щічки.','#cfe6ff'],
+ ['JNfffTdCdLk','ЖРИЦЯ','🥐','Становлення верховної жриці.','#d7f5dd']];
+document.getElementById('vids').innerHTML=V.map(v=>`<a class="vid" href="https://www.youtube.com/watch?v=${v[0]}"><div class="pic" style="background:${v[4]}">${v[2]}</div><div><h3>${v[1]}</h3><p>${v[3]}</p></div></a>`).join('');
+const M=['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
+const C=[[22,10,'День народження каналу','з 2015 року 🎉'],[9,5,'День народження Мел','завжди 69 😏']];
+document.getElementById('cal').innerHTML=C.map(c=>`<div class="card day"><div class="d">${c[0]}<small>${M[c[1]]}</small></div><div><b>${c[2]}</b><span>${c[3]}</span></div></div>`).join('');
+const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+let best=null;for(const c of C){let d=new Date(t0.getFullYear(),c[1],c[0]);if(d<t0)d=new Date(t0.getFullYear()+1,c[1],c[0]);const n=Math.round((d-t0)/864e5);if(!best||n<best.n)best={n,c};}
+document.getElementById('next').textContent=best.n===0?`🎂 Сьогодні: ${best.c[2]}! Вітаймо в чаті!`:`Найближче свято: ${best.c[2]} — через ${best.n} дн.`;
+}
+</script>
+
+<style>
+#mus{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:9;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 12px;border:0;border-radius:99px;background:#fff;color:#4a1f33;font:800 14px Nunito,system-ui,sans-serif;box-shadow:0 4px 0 #c9577f,0 8px 20px rgba(74,31,51,.2);cursor:pointer}
+#mus:focus-visible{outline:3px solid var(--cherry)}
+#mus .eq{display:flex;gap:2px;align-items:flex-end;height:16px}#mus .eq i{width:3px;height:4px;background:var(--cherry);border-radius:2px}
+#mus.on .eq i{animation:eq .8s ease-in-out infinite}#mus.on .eq i:nth-child(2){animation-delay:.2s}#mus.on .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:16px}}
+#hint{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:9;background:#4a1f33;color:#ffe6f0;font-weight:800;font-size:14px;padding:8px 14px;border-radius:99px;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+</style>
+<button id="mus" aria-pressed="false"><span class="eq"><i></i><i></i><i></i></span><span id="musT">Музика</span></button>
+<div id="hint">🎵 Торкнись будь-де — заграє мелодія</div>
+<script>
+{
+const BPM=112, ST=60/BPM/2; // восьмі
+const N=n=>440*Math.pow(2,(n-69)/12);
+const MEL=[72,0,76,79,81,79,76,0, 74,76,77,0,76,74,72,0, 72,0,76,79,84,83,81,0, 79,81,79,77,76,0,74,0,
+           77,0,81,84,86,84,81,0, 79,81,79,76,72,0,74,76, 77,76,74,72,74,0,79,0, 76,74,72,0,72,0,0,0];
+const BAS=[48,55,45,52,41,48,43,50]; // по такту
+const CH=[[60,64,67],[55,59,62],[57,60,64],[52,55,59],[53,57,60],[60,64,67],[53,57,60],[55,59,62]];
+let ac=null,master=null,on=false,step=0,next=0,timer=null,wanted=true;
+try{wanted=localStorage.getItem('melMusic')!=='off'}catch(e){}
+const btn=document.getElementById('mus'),lab=document.getElementById('musT'),hint=document.getElementById('hint');
+if(!wanted)hint.style.opacity=0;
+function note(f,t,d,type,v){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+function tick(){while(next<ac.currentTime+.25){const i=step%64,bar=(i/8)|0;
+ if(MEL[i]){note(N(MEL[i]),next,ST*1.6,'triangle',.22);note(N(MEL[i]+12),next,ST*.8,'sine',.05)}
+ if(i%8===0){note(N(BAS[bar]),next,ST*3.6,'sine',.28);for(const c of CH[bar])note(N(c),next,ST*7.5,'sine',.035)}
+ if(i%8===4)note(N(BAS[bar]+7),next,ST*1.8,'sine',.16);
+ if(i%2===1)note(N(96+(i%4===1?0:3)),next,.05,'square',.012);
+ next+=ST;step++}}
+function start(){try{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();master=ac.createGain();master.gain.value=.55;master.connect(ac.destination)}
+ if(ac.state!=='running')ac.resume();next=ac.currentTime+.08;clearInterval(timer);timer=setInterval(tick,90);on=true;sync()}catch(e){}}
+function stop(){clearInterval(timer);on=false;try{ac&&ac.suspend()}catch(e){}sync()}
+function sync(){btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);lab.textContent=on?'Пауза':'Музика';if(on)hint.style.opacity=0}
+btn.addEventListener('click',e=>{e.stopPropagation();wanted=!on;try{localStorage.setItem('melMusic',wanted?'on':'off')}catch(_){};wanted?start():stop()});
+document.addEventListener('pointerdown',function first(e){if(e.target.closest('#mus'))return;document.removeEventListener('pointerdown',first);if(wanted&&!on)start()});
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(on)ac.resume()});
+setTimeout(()=>hint.style.opacity=0,6000);
+}
+</script>
+</body>
+</html>
